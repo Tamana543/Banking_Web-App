@@ -1,5 +1,7 @@
 import { useState } from "react";
 import jsPDF from "jspdf";
+import jsPDF from "jspdf";
+import QRCode from "qrcode"
 import QRCode from "qrcode"
 import "../../styles/components/receipt_modal.css";
 function ReceiptModal({
@@ -22,6 +24,10 @@ function ReceiptModal({
       };
 
    const downloadReciept = async () => {
+           const [{ default: jsPDF }, { default: QRCode }] = await Promise.all([
+        import("jspdf"),
+        import("qrcode"),
+      ]);
       const doc = new jsPDF();
       const width = doc.internal.pageSize.getWidth();
       // Verification
