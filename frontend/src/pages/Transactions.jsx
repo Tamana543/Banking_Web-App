@@ -97,7 +97,7 @@ function Transactions() {
     try {
       setGenerating(true);
       const data = await getCurrentUser();
-      const count = generateStatementPdf({
+      const count = await generateStatementPdf({
         user: data.user,
         transactions,
         from: statementFrom,

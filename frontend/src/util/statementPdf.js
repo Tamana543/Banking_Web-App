@@ -1,4 +1,4 @@
-import jsPDF from "jspdf";
+
 import { generateTransactionId } from "./transactionId";
 
 const GOLD = [212, 175, 55];
@@ -36,8 +36,9 @@ const formatDate = (value) =>
     year: "numeric",
   });
 
-export const generateStatementPdf = ({ user, transactions, from, to ,mode = "download",
+export const generateStatementPdf = async ({ user, transactions, from, to ,mode = "download",
   printWindow = null,}) => {
+      const { default: jsPDF } = await import("jspdf");
   const start = new Date(`${from}T00:00:00`);
   const end = new Date(`${to}T23:59:59.999`);
 
