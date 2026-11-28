@@ -9,7 +9,6 @@ import DashboardLayout from "../components/dashboard/DashboardLayout";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import useRates from "../hooks/useRates";
 import handleApiError from "../util/handleApiError";
-
 import "../styles/settings.css";
 function Settings() {
     const navigate = useNavigate();
@@ -22,18 +21,15 @@ function Settings() {
     const [deletePin, setDeletePin] = useState("");
     const [deleteConfirm, setDeleteConfirm] = useState("");
     const [deleting, setDeleting] = useState(false);
-
     const openDelete = () => {
         setDeletePassword("");
         setDeletePin("");
         setDeleteConfirm("");
         setShowDelete(true);
     };
-
     const closeDelete = () => {
         if (!deleting) setShowDelete(false);
     };
-
     const handleDelete = async () => {
         if (!deletePassword) {
             showToast("Enter your password.", "error");
@@ -58,7 +54,6 @@ function Settings() {
             setDeleting(false);
         }
     };
-
     const handleCurrencyChange = async (event) => {
         try {
             setSavingCurrency(true);

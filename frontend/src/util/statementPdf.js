@@ -1,6 +1,4 @@
-
 import { generateTransactionId } from "./transactionId";
-
 const GOLD = [212, 175, 55];
 const TYPE_LABELS = {
   deposit: "Deposit",
@@ -16,39 +14,32 @@ const STATUS_COLORS = {
   rejected: [180, 40, 40],
   failed: [180, 40, 40],
 };
-
 const safe = (value) =>
   String(value ?? "").replace(/[^\x20-\x7E\u00A0-\u00FF]/g, "?");
-
 const cut = (text, max) =>
   text.length > max ? `${text.slice(0, max - 3)}...` : text;
-
 const money = (value) =>
   `$${Number(value || 0).toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
-
 const formatDate = (value) =>
   new Date(value).toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric",
   });
-
 export const generateStatementPdf = async ({ user, transactions, from, to ,mode = "download",
   printWindow = null,}) => {
       const { default: jsPDF } = await import("jspdf");
   const start = new Date(`${from}T00:00:00`);
   const end = new Date(`${to}T23:59:59.999`);
-
   const list = transactions
     .filter((t) => {
       const created = new Date(t.createdAt);
       return created >= start && created <= end;
     })
     .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-
   const moved = list.filter(
     (t) => t.status === "completed" || t.status === "approved"
   );
@@ -57,7 +48,6 @@ export const generateStatementPdf = async ({ user, transactions, from, to ,mode 
       .filter((t) => t.type === type)
       .reduce((sum, t) => sum + Number(t.amount), 0);
   const count = (type) => moved.filter((t) => t.type === type).length;
-
   const doc = new jsPDF();
   const width = doc.internal.pageSize.getWidth();
   const height = doc.internal.pageSize.getHeight();
@@ -79,7 +69,6 @@ export const generateStatementPdf = async ({ user, transactions, from, to ,mode 
   doc.setFontSize(16);
   doc.setTextColor(20);
   doc.text("Account Statement", 20, 62);
-
   const info = (label, value, x, y) => {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9);
@@ -94,7 +83,6 @@ export const generateStatementPdf = async ({ user, transactions, from, to ,mode 
   info("EMAIL", user.email, 20, 90);
   info("STATEMENT PERIOD", `${formatDate(start)} to ${formatDate(end)}`, 112, 74);
   info("GENERATED ON", formatDate(new Date()), 112, 90);
-
    let y = 108;
   doc.setDrawColor(220);
   doc.setFillColor(248, 247, 242);
@@ -103,7 +91,6 @@ export const generateStatementPdf = async ({ user, transactions, from, to ,mode 
   doc.setFontSize(10);
   doc.setTextColor(20);
   doc.text("SUMMARY", 24, y + 9);
-
   const summaryRow = (label, value, labelX, valueX, rowY) => {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
@@ -119,7 +106,6 @@ export const generateStatementPdf = async ({ user, transactions, from, to ,mode 
   summaryRow(`Transfers sent (${count("transfer")})`, money(total("transfer")), 108, 186, y + 20);
   summaryRow(`Loans approved (${count("loan")})`, money(total("loan")), 108, 186, y + 30);
   summaryRow("Transactions listed", String(list.length), 108, 186, y + 40);
-
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(130);
@@ -144,14 +130,12 @@ export const generateStatementPdf = async ({ user, transactions, from, to ,mode 
     y += 9;
   };
   drawTableHeader();
-
   if (list.length === 0) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.setTextColor(120);
     doc.text("No transactions in this period.", 20, y + 4);
   }
-
   const lineHeight = 4.2;
   list.forEach((t) => {
     doc.setFont("helvetica", "normal");
@@ -183,7 +167,6 @@ export const generateStatementPdf = async ({ user, transactions, from, to ,mode 
     doc.line(18, lineY, 192, lineY);
     y += rowHeight;
   });
-
   const pageCount = doc.getNumberOfPages();
   for (let i = 1; i <= pageCount; i++) {
     doc.setPage(i);
@@ -197,7 +180,6 @@ export const generateStatementPdf = async ({ user, transactions, from, to ,mode 
     );
     doc.text(`Page ${i} of ${pageCount}`, 192, height - 12, { align: "right" });
   }
-
     const filename = `bankist-statement-${from}-to-${to}.pdf`;
   if (mode === "print") {
     doc.autoPrint();

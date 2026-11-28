@@ -26,7 +26,6 @@ function Transactions() {
     const [statementTo, setStatementTo] = useState("");
     const [generating, setGenerating] = useState(false);
     const [printMode, setPrintMode] = useState(false);
-
   const filteredTransactions = transactions.filter((transaction) => {
     const search = searchTerm.toLowerCase();
     const matchesSearch =
@@ -83,7 +82,6 @@ function Transactions() {
     setPrintMode(false);
     setShowStatement(true);
   };
-
     const handleStatement = async () => {
     if (!statementFrom || !statementTo) {
       showToast("Choose both dates.", "error");

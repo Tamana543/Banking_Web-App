@@ -528,7 +528,6 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-
     .feature-card {
         opacity: 1;
         transform: none;
@@ -640,5 +639,4 @@
         animation: none;
         opacity: 0.6;
     }
-
 }

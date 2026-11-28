@@ -10,7 +10,6 @@ const parseResponse = async (response,fallbackMessage) => {
   }
   return data;
 };
-
 export const loginUser = async ( email, password ) => {
     const response = await fetch(
       `${API_URL}/login`,
@@ -133,7 +132,6 @@ export const changePin = async ( pinData ) => {
   );
   return parseResponse( response, "Unable to change PIN." );
 };
-
 export const deleteAccount = async (password, pin) => {
   const response = await fetch(`${API_URL}/delete-account`, {
     method: "POST",
@@ -145,5 +143,3 @@ export const deleteAccount = async (password, pin) => {
   });
   return parseResponse(response, "Unable to delete account.");
 };
-
-

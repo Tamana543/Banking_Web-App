@@ -22,7 +22,6 @@ input[type="number"] {
     -moz-appearance: textfield;
     appearance: textfield;
 }
-
 * {
     margin: 0;
     padding: 0;
