@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "../styles/not-found.css"
-
 // Animations
 const particles = [
   [4, 5, 13, -2], [11, 8, 17, -9], [18, 6, 15, -5], [26, 10, 19, -13],
@@ -13,13 +12,10 @@ const particles = [
 const twinkles = [
   [14, 18], [26, 78], [58, 9], [72, 88], [84, 34], [10, 58],
 ];
-
-
 function NotFound(){
  const { user, token, authLoading } = useAuth();
   const loggedIn = Boolean(user && token);
   const isAdmin = user?.role === "admin";
-
   useEffect(() => {
     const previousTitle = document.title;
     document.title = "Page not found | Bankist Pro";
@@ -69,6 +65,5 @@ function NotFound(){
       </div>
     </main>
   );
-
 }
 export default NotFound;

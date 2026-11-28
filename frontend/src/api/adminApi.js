@@ -52,7 +52,6 @@ export const getAllLoans = async (status) => {
   }
   return data;
 };
-
 export const getAllTransactions = async ({ page = 1, type = "", status = "" } = {}) => {
   const params = new URLSearchParams({ page });
   if (type) params.set("type", type);
@@ -68,7 +67,6 @@ export const getAllTransactions = async ({ page = 1, type = "", status = "" } = 
   }
   return data;
 };
-
 export const getUserDetails = async (id) => {
   const response = await fetch(`${API_URL}/users/${id}`, {
     headers: {
@@ -93,7 +91,6 @@ export const getPlatformStats = async () => {
   }
   return data;
 };
-
 export const getPlatformAnalytics = async (days = 30) => {
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const response = await fetch(
@@ -110,7 +107,6 @@ export const getPlatformAnalytics = async (days = 30) => {
   }
   return data;
 };
-
 export const getAuditLogs = async ({ page = 1, action = "" } = {}) => {
   const params = new URLSearchParams({ page });
   if (action) params.set("action", action);
@@ -125,7 +121,6 @@ export const getAuditLogs = async ({ page = 1, action = "" } = {}) => {
   }
   return data;
 }
-
 export const getContactMessages = async (page = 1) => {
   const response = await fetch(`${API_URL}/messages?page=${page}`, {
     headers: {
@@ -138,7 +133,6 @@ export const getContactMessages = async (page = 1) => {
   }
   return data;
 };
-
 export const markMessageRead = async (id) => {
   const response = await fetch(`${API_URL}/messages/${id}/read`, {
     method: "PATCH",
@@ -152,7 +146,6 @@ export const markMessageRead = async (id) => {
   }
   return data;
 };
-
 export const getSubscribers = async (page = 1) => {
   const response = await fetch(`${API_URL}/subscribers?page=${page}`, {
     headers: {
@@ -165,7 +158,6 @@ export const getSubscribers = async (page = 1) => {
   }
   return data;
 };
-
 export const suspendUser = (id) => userAction(id, "suspend");
 export const reactivateUser = (id) => userAction(id, "reactivate");
 export const unlockUser = (id) => userAction(id, "unlock");

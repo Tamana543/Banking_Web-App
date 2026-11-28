@@ -3,7 +3,6 @@ import useRates from "../../hooks/useRates";
 import { convert, formatCurrency } from "../../util/currency";
 import "../../styles/dashboard/balance-card.css";
 import BalanceCardSkeleton from "../common/BalanceSkeleton";
-
 function BalanceCard({ loading = false }) {
   const { user } = useAuth();
   const rates = useRates();

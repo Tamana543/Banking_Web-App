@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react";
 import { getRates } from "../api/currencyApi";
-
 let cache = null;
 let pending = null;
-
 function useRates() {
   const [data, setData] = useState(cache);
-
   useEffect(() => {
     if (cache) return;
     if (!pending) {
@@ -28,8 +25,6 @@ function useRates() {
       active = false;
     };
   }, []);
-
   return data;
 }
-
 export default useRates;

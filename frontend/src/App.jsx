@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import AppRoutes from "./routes/AppRoutes";
 import { API_BASE_URL } from "./config";
-
 function App() {
   const [waking, setWaking] = useState(false);
-
   useEffect(() => {
     let finished = false;
     const timer = setTimeout(() => {
@@ -19,7 +17,6 @@ function App() {
       });
     return () => clearTimeout(timer);
   }, []);
-
   return (
     <>
       {waking && (
@@ -31,5 +28,4 @@ function App() {
     </>
   );
 }
-
 export default App;

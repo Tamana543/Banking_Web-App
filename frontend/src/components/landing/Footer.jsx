@@ -34,14 +34,12 @@ function Footer() {
           <Link to="/transfer">Transfers</Link>
           <Link to="/loans">Loans</Link>
         </div>
-
         <div className="footer-column">
           <h4>Tools</h4>
           <Link to="/analytics">Analytics</Link>
           <Link to="/profile">Profile</Link>
           <Link to="/settings">Settings</Link>
         </div>
-
         <div className="footer-column">
           <h4>Account</h4>
           <Link to="/login">Login</Link>

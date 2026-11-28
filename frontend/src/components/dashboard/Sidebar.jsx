@@ -4,7 +4,6 @@ import "../../styles/dashboard/hamburger.css";
 import "../../styles/dashboard/sidebar.css";
 import { LayoutDashboard, ArrowRightLeft, Landmark, ChartColumn, UserRound, Settings,PiggyBank,ShieldCheck,ClipboardCheck,ReceiptText,Gauge,TrendingUp,History,Mail,Coins } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
-
 function Sidebar({ sidebarOpen, setSidebarOpen, }) {
   const navigate = useNavigate();
   const { user } = useAuth();

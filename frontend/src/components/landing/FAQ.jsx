@@ -37,11 +37,9 @@ const faqs = [
       "After repeated wrong passwords the account locks for a short time and unlocks by itself. If it's urgent, an administrator can unlock it for you.",
   },
 ];
-
 function FAQ() {
    const sectionRef = useRef(null);
   const [openIndex, setOpenIndex] = useState(0);
-
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;

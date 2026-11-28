@@ -8,8 +8,6 @@ import FAQ from "../components/landing/FAQ";
 import CTA from "../components/landing/CTA";
 import Footer from "../components/landing/Footer";
 import Contact from "../components/landing/Contact";
-
-
 function LandingPage() {
   return (
     <main className="landing-page">

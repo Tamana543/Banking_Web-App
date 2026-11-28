@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { buildInsights } from "../../util/insights";
-
 function InsightsPanel({ transactions, savingsGoals }) {
   const { user } = useAuth();
   const { facts, tips } = useMemo(

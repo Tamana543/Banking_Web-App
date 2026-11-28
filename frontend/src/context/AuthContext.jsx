@@ -85,7 +85,6 @@ export function AuthProvider({ children }) {
   }, []);
   useEffect(() => {
     if (!token) return;
-
     const checkSession = () => {
       getCurrentUser().catch((error) => {
         if (error.status === 401 || error.status === 403) {
@@ -93,10 +92,8 @@ export function AuthProvider({ children }) {
         }
       });
     };
-
     const interval = setInterval(checkSession, 60000);
     window.addEventListener("focus", checkSession);
-
     return () => {
       clearInterval(interval);
       window.removeEventListener("focus", checkSession);

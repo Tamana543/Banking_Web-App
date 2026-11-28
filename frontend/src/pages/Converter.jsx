@@ -6,7 +6,6 @@ import useRates from "../hooks/useRates";
 import { convert, formatCurrency } from "../util/currency";
 import "../styles/converter.css";
 import "../styles/responsive.css";
-
 function Converter(){
  const { user } = useAuth();
   const rates = useRates();
@@ -17,19 +16,16 @@ function Converter(){
       ? user.displayCurrency
       : "EUR"
   );
-
   const currencies = rates?.currencies;
   const codes = currencies ? Object.keys(currencies) : [];
   const numeric = Number(amount);
   const valid = amount !== "" && Number.isFinite(numeric) && numeric >= 0;
   const result = valid && currencies ? convert(numeric, from, to, currencies) : null;
   const unitRate = currencies ? convert(1, from, to, currencies) : null;
-
   const swap = () => {
     setFrom(to);
     setTo(from);
   };
-
   return(
      <DashboardLayout>
           <DashboardHeader/>
@@ -46,7 +42,6 @@ function Converter(){
               <label htmlFor="converter-amount">Amount</label>
               <input id="converter-amount" type="number" min="0" max="1000000000000" step="any" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
             </div>
-
             <div className="converter-row">
               <div className="converter-field">
                 <label htmlFor="converter-from">From</label>
@@ -102,7 +97,6 @@ function Converter(){
                 )}
               </div>
             )}
-
             <span className="converter-note">
               {rates.note} Your balance and all transactions are always in USD.
             </span>
@@ -111,6 +105,5 @@ function Converter(){
           </section>
      </DashboardLayout>
   )
-
 }
 export default Converter

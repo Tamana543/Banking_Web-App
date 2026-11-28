@@ -9,7 +9,6 @@ import { useToast } from "../context/ToastContext";
 import { applyLoan,repayLoan } from "../api/transactionApi";
 import { useAuth } from "../context/AuthContext";
 import { isPositiveNumber, isEmpty, } from "../util/validation";
-
 import "../styles/loan.css";
 function Loan() {
   const { showToast } = useToast();

@@ -1,7 +1,5 @@
 import { API_BASE_URL } from "../config";
-
 const API_URL = `${API_BASE_URL}/api/public`;
-
 const postJson = async (path, body) => {
   const response = await fetch(`${API_URL}${path}`, {
     method: "POST",
@@ -14,6 +12,5 @@ const postJson = async (path, body) => {
   }
   return data;
 };
-
 export const sendContactMessage = (payload) => postJson("/contact", payload);
 export const subscribeNewsletter = (payload) => postJson("/newsletter", payload);

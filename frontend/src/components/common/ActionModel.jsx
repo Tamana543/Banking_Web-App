@@ -1,7 +1,6 @@
 import "../../styles/components/modal.css"
 import LoadingSpinner from "./LoadingSpinner";
 import { useEffect } from "react";
-
 function ActionModal({ isOpen, title, children, onClose, onSubmit, submitText, loading = false, }) {
   
   useEffect(() => {
@@ -21,7 +20,6 @@ function ActionModal({ isOpen, title, children, onClose, onSubmit, submitText, l
         );
 }, [onClose]);
 if (!isOpen) return null;
-
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="action-modal" onClick={(e) => e.stopPropagation()}>

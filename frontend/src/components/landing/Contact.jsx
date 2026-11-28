@@ -4,9 +4,7 @@ import { useToast } from "../../context/ToastContext";
 import { isValidEmail } from "../../util/validation";
 import "../../styles/landing/contact.css";
 import "../../styles/responsive.css"
-
 const MAX_MESSAGE = 1000;
-
 function Contact() {
   const sectionRef = useRef(null);
   const { showToast } = useToast();
@@ -14,7 +12,6 @@ function Contact() {
   const [sending, setSending] = useState(false);
   const [newsletter, setNewsletter] = useState({ email: "", website: "" });
   const [subscribing, setSubscribing] = useState(false);
-
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -39,7 +36,6 @@ function Contact() {
       observer.disconnect();
     };
   }, []);
-
   const handleContact = async (event) => {
     event.preventDefault();
     if (!form.name.trim()) {
@@ -65,7 +61,6 @@ function Contact() {
       setSending(false);
     }
   };
-
   const handleSubscribe = async (event) => {
     event.preventDefault();
     if (!isValidEmail(newsletter.email)) {
@@ -83,7 +78,6 @@ function Contact() {
       setSubscribing(false);
     }
   };
-
   return (
     <section
       ref={sectionRef}
@@ -102,7 +96,6 @@ function Contact() {
           <p>
             Send a message about the project, report a problem, or just say hello.
           </p>
-
           <div className="newsletter-card">
             <h3>Stay in the loop</h3>
             <p>Get a note when new Bankist Pro features are added.</p>
@@ -121,7 +114,6 @@ function Contact() {
             </span>
           </div>
         </div>
-
         <div className="contact-card">
           <form className="contact-form" onSubmit={handleContact} noValidate>
             <div className="contact-field">
@@ -149,5 +141,4 @@ function Contact() {
     </section>
   );
 }
-
 export default Contact;
