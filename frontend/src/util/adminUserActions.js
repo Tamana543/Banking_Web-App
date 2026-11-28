@@ -1,5 +1,4 @@
 import { suspendUser, reactivateUser, unlockUser } from "../api/adminApi";
-
 export const ACTIONS = {
   suspend: {
     title: "Suspend Account",
@@ -23,7 +22,6 @@ export const ACTIONS = {
     warning: "This clears the login and PIN lockouts so they can try again right away.",
   },
 };
-
 export const getStatus = (u) => {
   const now = new Date();
   if (u.isSuspended) {

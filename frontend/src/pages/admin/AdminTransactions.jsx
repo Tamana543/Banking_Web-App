@@ -9,14 +9,12 @@ import { generateTransactionId } from "../../util/transactionId";
 import "../../styles/dashboard/dashboard.css";
 import "../../styles/recent-transacrions.css";
 import "../../styles/components/modal.css";
-
 const TYPE_LABELS = {
   deposit: "Deposit",
   withdrawal: "Withdrawal",
   transfer: "Transfer",
   loan: "Loan",
 };
-
 function AdminTransactions() {
   const { showToast } = useToast();
   const [transactions, setTransactions] = useState([]);
@@ -26,7 +24,6 @@ function AdminTransactions() {
   const [typeFilter, setTypeFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [loading, setLoading] = useState(true);
-
   useEffect(() => {
     const loadTransactions = async () => {
       try {
@@ -145,9 +142,7 @@ function AdminTransactions() {
         )}
          
      </section>
-
      </DashboardLayout>
   )
 }
-
 export default AdminTransactions;

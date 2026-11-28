@@ -1,5 +1,4 @@
 const FORMULA_START = /^[=+\-@\t\r]/;
-
 const escapeCell = (value) => {
   let text = value === null || value === undefined ? "" : String(value);
   if (FORMULA_START.test(text)) {
@@ -7,13 +6,11 @@ const escapeCell = (value) => {
   }
   return `"${text.replace(/"/g, '""')}"`;
 };
-
 export const formatCsvDate = (value) => {
   const d = new Date(value);
   const pad = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
-
 export const downloadCsv = (filename, headers, rows) => {
   const lines = [headers, ...rows].map((row) => row.map(escapeCell).join(","));
   const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {

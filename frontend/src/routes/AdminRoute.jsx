@@ -1,6 +1,5 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-
 function AdminRoute({ children }) {
   const { user, token, authLoading } = useAuth();
   if (authLoading) {
@@ -14,5 +13,4 @@ function AdminRoute({ children }) {
   }
   return children;
 }
-
 export default AdminRoute;

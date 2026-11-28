@@ -10,10 +10,8 @@ import "../../styles/dashboard/dashboard.css";
 import "../../styles/dashboard/stats-card.css";
 import "../../styles/components/modal.css";
 import "../../styles/admin.css";
-
 const money = (value) =>
   `$${Number(value || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
-
 function StatCard({ label, value, hint, children }) {
   return (
     <div className="stat-card">
@@ -24,13 +22,11 @@ function StatCard({ label, value, hint, children }) {
     </div>
   );
 }
-
 function AdminDashboard() {
      const navigate = useNavigate();
   const { showToast } = useToast();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
-
   useEffect(() => {
     const loadStats = async () => {
       try {
@@ -44,7 +40,6 @@ function AdminDashboard() {
     };
     loadStats();
   }, []);
-
    return (
     <DashboardLayout>
       <DashboardHeader />
@@ -63,7 +58,6 @@ function AdminDashboard() {
             <StatCard label="Suspended" value={stats.users.suspended} />
             <StatCard label="Locked out" value={stats.users.locked} />
           </div>
-
           <h3 className="admin-section-title">Money</h3>
           <div className="admin-stats-grid">
             <StatCard
@@ -87,7 +81,6 @@ function AdminDashboard() {
               hint={`${stats.transactions.month.transfer.count} transactions`}
             />
           </div>
-
           <h3 className="admin-section-title">Activity and loans</h3>
           <div className="admin-stats-grid">
             <StatCard label="Total transactions" value={stats.transactions.total} />

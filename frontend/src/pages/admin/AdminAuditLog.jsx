@@ -8,7 +8,6 @@ import handleApiError from "../../util/handleApiError";
 import "../../styles/dashboard/dashboard.css";
 import "../../styles/recent-transacrions.css";
 import "../../styles/components/modal.css";
-
 const ACTIONS = {
   loan_approved: { label: "Loan approved", badge: "Approved", style: "approved" },
   loan_rejected: { label: "Loan rejected", badge: "Rejected", style: "rejected" },
@@ -16,7 +15,6 @@ const ACTIONS = {
   user_reactivated: { label: "Account reactivated", badge: "Reactivated", style: "completed" },
   user_unlocked: { label: "Account unlocked", badge: "Unlocked", style: "pending" },
 };
-
 function AdminAuditLog(){
  const { showToast } = useToast();
   const [logs, setLogs] = useState([]);
@@ -25,7 +23,6 @@ function AdminAuditLog(){
   const [page, setPage] = useState(1);
   const [actionFilter, setActionFilter] = useState("");
   const [loading, setLoading] = useState(true);
-
    useEffect(() => {
     const loadLogs = async () => {
       try {
@@ -42,7 +39,6 @@ function AdminAuditLog(){
     };
     loadLogs();
   }, [page, actionFilter]);
-
   return(
      <DashboardLayout>
           <DashboardHeader/>

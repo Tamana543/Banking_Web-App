@@ -13,7 +13,6 @@ import Profile from "../pages/Profile";
 import Settings from "../pages/Settings";
 import SavingsGoals from "../pages/SavingGoals";
 import Converter from "../pages/Converter";
-
 // Admin routes 
 import AdminRoute from "./AdminRoute";
 import AdminUsers from "../pages/admin/AdminUser";
@@ -24,7 +23,6 @@ import AdminDashboard from "../pages/admin/AdminDashboard";
 import AdminAnalytics from "../pages/admin/AdminAnalytics";
 import AdminAuditLog from "../pages/admin/AdminAuditLog";
 import AdminMessages from "../pages/admin/AdminMessages";
-
 function AppRoutes() {
   return (
       <Routes>

@@ -3,7 +3,6 @@
     grid-template-columns: 320px 1fr;
     gap: 30px;
 }
-
 .profile-card {
     display: flex;
     flex-direction: column;
@@ -20,7 +19,6 @@
 .profile-card p {
     color: #9c9c9c;
 }
-
 .profile-avatar {
     position: relative;
     width: 150px;

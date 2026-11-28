@@ -7,23 +7,19 @@ import { useToast } from "../../context/ToastContext";
 import handleApiError from "../../util/handleApiError";
 import "../../styles/analytics.css";
 import "../../styles/recent-transacrions.css";
-
 const TYPE_COLORS = ["#d4af37", "#8b1e1e", "#4f46e5", "#22c55e"];
 const LOAN_COLORS = {
   Pending: "#d4af37",
   Approved: "#22c55e",
   Rejected: "#ef4444",
 };
-
 const money = (value) => `$${Number(value || 0).toLocaleString()}`;
 const shortDate = (date) => date.slice(5);
-
 function AdminAnalytics() {
   const { showToast } = useToast();
   const [days, setDays] = useState(30);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-
   useEffect(() => {
     const loadAnalytics = async () => {
       try {
@@ -39,7 +35,6 @@ function AdminAnalytics() {
     };
     loadAnalytics();
   }, [days]);
-
   if (loading) {
     return (
       <DashboardLayout>
@@ -50,7 +45,6 @@ function AdminAnalytics() {
       </DashboardLayout>
     );
   }
-
   if (!data) {
     return (
       <DashboardLayout>
@@ -61,9 +55,7 @@ function AdminAnalytics() {
       </DashboardLayout>
     );
   }
-
   const { series, typeCounts, loans } = data;
-
   const totalNewUsers = series.reduce((sum, row) => sum + row.newUsers, 0);
   const totalMoved = series.reduce(
     (sum, row) => sum + row.deposits + row.withdrawals + row.transfers,
@@ -73,20 +65,17 @@ function AdminAnalytics() {
     (sum, count) => sum + count,
     0
   );
-
   const typeData = [
     { name: "Deposits", value: typeCounts.deposit },
     { name: "Withdrawals", value: typeCounts.withdrawal },
     { name: "Transfers", value: typeCounts.transfer },
     { name: "Loans", value: typeCounts.loan },
   ].filter((item) => item.value > 0);
-
   const loanData = [
     { name: "Pending", value: loans.pending.count },
     { name: "Approved", value: loans.approved.count },
     { name: "Rejected", value: loans.rejected.count },
   ].filter((item) => item.value > 0);
-
   return (
     <DashboardLayout>
       <DashboardHeader />
@@ -120,7 +109,6 @@ function AdminAnalytics() {
             <h2>{money(totalMoved)}</h2>
           </div>
         </div>
-
         <div className="analytics-grid">
           <section className="analytics-card">
             <h3>New Users per Day</h3>
@@ -134,7 +122,6 @@ function AdminAnalytics() {
               </BarChart>
             </ResponsiveContainer>
           </section>
-
           <section className="analytics-card">
             <h3>Money Moved per Day</h3>
             <ResponsiveContainer width="100%" height={300}>
@@ -150,7 +137,6 @@ function AdminAnalytics() {
               </LineChart>
             </ResponsiveContainer>
           </section>
-
           <section className="analytics-card">
             <h3>Transactions by Type</h3>
             {typeData.length === 0 ? (
@@ -169,7 +155,6 @@ function AdminAnalytics() {
               </ResponsiveContainer>
             )}
           </section>
-
           <section className="analytics-card">
             <h3>Loan Requests by Status</h3>
             {loanData.length === 0 ? (
@@ -193,5 +178,4 @@ function AdminAnalytics() {
     </DashboardLayout>
   );
 }
-
 export default AdminAnalytics;

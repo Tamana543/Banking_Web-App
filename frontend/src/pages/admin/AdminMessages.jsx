@@ -9,7 +9,6 @@ import "../../styles/dashboard/dashboard.css";
 import "../../styles/recent-transacrions.css";
 import "../../styles/components/modal.css";
 import "../../styles/admin.css";
-
 function AdminMessages(){
   const { showToast } = useToast();
   const [view, setView] = useState("messages");
@@ -44,9 +43,7 @@ function AdminMessages(){
       showToast(handleApiError(error), "error");
     }
   };
-
   const title = view === "messages" ? `Messages (${total})${unread ? ` · ${unread} unread` : ""}` : `Subscribers (${total})`;
-
   return(
      <DashboardLayout>
           <DashboardHeader/>

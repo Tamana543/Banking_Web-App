@@ -11,9 +11,6 @@ import { useToast } from "../../context/ToastContext";
 import handleApiError from "../../util/handleApiError";
 import "../../styles/dashboard/dashboard.css";
 import "../../styles/recent-transacrions.css";
-
-
-
 function AdminUsers() {
   const navigate = useNavigate();
   const { showToast } = useToast();
@@ -36,13 +33,10 @@ function AdminUsers() {
       setLoading(false);
     }
   };
-
   useEffect(() => {
     loadUsers();
   }, [page]);
-
  
-
   const handleAction = async () => {
     const { user, action } = selected;
     const config = ACTIONS[action];

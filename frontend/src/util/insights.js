@@ -3,10 +3,8 @@ const money = (value) =>
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
-
 const cut = (text, max) =>
   text.length > max ? `${text.slice(0, max - 3)}...` : text;
-
 const describe = (t) => t.description || "";
 const isSavingsContribution = (t) =>
   t.type === "withdrawal" && describe(t).startsWith("Savings contribution");
@@ -18,24 +16,19 @@ const isSpending = (t) =>
   !isSavingsContribution(t) &&
   !isLoanRepayment(t);
 const isMoneyIn = (t) => t.type === "deposit" && t.status === "completed";
-
 const sum = (list) => list.reduce((total, t) => total + Number(t.amount), 0);
 const inRange = (t, start, end) => {
   const created = new Date(t.createdAt);
   return created >= start && created < end;
 };
-
 const TYPE_LABELS = { withdrawal: "Withdrawals", transfer: "Transfers" };
 const LEVEL_ORDER = { warning: 0, info: 1, good: 2 };
-
 export const buildInsights = ({transactions=[],savingsGoals=[],balance=0,now=new Date()})=>{
 const startThis = new Date(now.getFullYear(), now.getMonth(), 1);
   const startNext = new Date(now.getFullYear(), now.getMonth() + 1, 1);
   const startLast = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-
   const thisMonth = transactions.filter((t) => inRange(t, startThis, startNext));
   const lastMonth = transactions.filter((t) => inRange(t, startLast, startThis));
-
   const spendingThis = thisMonth.filter(isSpending);
   const spentThis = sum(spendingThis);
   const spentLast = sum(lastMonth.filter(isSpending));
@@ -45,7 +38,6 @@ const startThis = new Date(now.getFullYear(), now.getMonth(), 1);
   );
   const savedThis = sum(contributions);
   const daysElapsed = now.getDate();
-
   let change = null;
   if (spentLast > 0) {
     change = Math.round(((spentThis - spentLast) / spentLast) * 100);
@@ -59,7 +51,6 @@ const startThis = new Date(now.getFullYear(), now.getMonth(), 1);
   } else {
     spendingDetail = `${Math.abs(change)}% ${change > 0 ? "more" : "less"} than last month`;
   }
-
   const net = moneyIn - spentThis;
   const tagTotals = {};
   spendingThis.forEach((t) =>
@@ -68,13 +59,11 @@ const startThis = new Date(now.getFullYear(), now.getMonth(), 1);
     })
   );
   const topTag = Object.entries(tagTotals).sort((a, b) => b[1] - a[1])[0];
-
   const typeTotals = {};
   spendingThis.forEach((t) => {
     typeTotals[t.type] = (typeTotals[t.type] || 0) + Number(t.amount);
   });
   const topType = Object.entries(typeTotals).sort((a, b) => b[1] - a[1])[0];
-
   let topFact;
   if (topTag) {
     topFact = {
@@ -98,7 +87,6 @@ const startThis = new Date(now.getFullYear(), now.getMonth(), 1);
       detail: "Nothing spent this month",
     };
   }
-
   const largest = spendingThis.reduce(
     (max, t) => (!max || Number(t.amount) > Number(max.amount) ? t : max),
     null
@@ -136,7 +124,6 @@ const startThis = new Date(now.getFullYear(), now.getMonth(), 1);
       detail: largest ? cut(describe(largest) || "No description", 40) : "No expenses this month",
     },
   ];
-
   const tips = [];
   const activeGoals = savingsGoals.filter((g) => g.status !== "completed");
   const activeLoan = transactions.find(
@@ -145,7 +132,6 @@ const startThis = new Date(now.getFullYear(), now.getMonth(), 1);
   const pendingLoan = transactions.find(
     (t) => t.type === "loan" && t.status === "pending"
   );
-
   if (activeLoan) {
     const repaid = Number(activeLoan.repaidAmount || 0);
     const owed = Math.max(Number(activeLoan.amount) - repaid, 0);
@@ -236,7 +222,6 @@ const startThis = new Date(now.getFullYear(), now.getMonth(), 1);
       text: "Nothing to flag right now. Keep it up.",
     });
   }
-
   tips.sort((a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level]);
   return { facts, tips: tips.slice(0, 4) };
 }

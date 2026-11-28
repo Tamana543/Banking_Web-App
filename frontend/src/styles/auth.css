@@ -296,7 +296,6 @@
     top: 12%;
     right: 8%;
 }
-
 .floating-circle {
     position: absolute;
     border-radius: 50%;
@@ -341,7 +340,6 @@
     border-color: #e57373;
     box-shadow: 0 0 0 4px rgba(229, 115, 115, 0.12);
 }
-
 @keyframes floatCardOne {
     0% {
         transform: translate3d(0, 0, 0) rotate(-18deg);

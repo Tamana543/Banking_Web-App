@@ -9,7 +9,6 @@ import { useToast } from "../../context/ToastContext";
 import handleApiError from "../../util/handleApiError";
 import "../../styles/dashboard/dashboard.css";
 import "../../styles/recent-transacrions.css";
-
 function AdminLoans() {
   const { showToast } = useToast();
   const { execute, loading: acting } = useApiAction();
@@ -17,7 +16,6 @@ function AdminLoans() {
   const [listLoading, setListLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState("pending");
   const [selected, setSelected] = useState(null);
-
   const loadLoans = async () => {
     try {
       setListLoading(true);
@@ -29,11 +27,9 @@ function AdminLoans() {
       setListLoading(false);
     }
   };
-
   useEffect(() => {
     loadLoans();
   }, [statusFilter]);
-
   const handleDecision = async () => {
     const { loan, action } = selected;
     await execute(
@@ -45,7 +41,6 @@ function AdminLoans() {
     setSelected(null);
     await loadLoans();
   };
-
   return (
     <DashboardLayout>
       <DashboardHeader />
@@ -162,5 +157,4 @@ function AdminLoans() {
     </DashboardLayout>
   );
 }
-
 export default AdminLoans;

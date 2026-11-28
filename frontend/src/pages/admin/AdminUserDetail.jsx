@@ -12,7 +12,6 @@ import handleApiError from "../../util/handleApiError";
 import "../../styles/dashboard/dashboard.css";
 import "../../styles/profile.css";
 import "../../styles/recent-transacrions.css";
-
 const TYPE_LABELS = {
   deposit: "Deposit",
   withdrawal: "Withdrawal",
@@ -21,7 +20,6 @@ const TYPE_LABELS = {
 };
 const money = (value) => `$${Number(value || 0).toLocaleString()}`;
 const formatDate = (value) => value ? new Date(value).toLocaleString() : "Never";
-
 function AdminUserDetail(){
 const { id } = useParams();
   const navigate = useNavigate();
@@ -43,7 +41,6 @@ const { id } = useParams();
       setLoading(false);
     }
   };
-
   useEffect(() => {
     setLoading(true);
     loadDetails();
@@ -64,7 +61,6 @@ const { id } = useParams();
       </DashboardLayout>
     );
   }
-
   if (!details) {
     return (
       <DashboardLayout>
@@ -82,7 +78,6 @@ const { id } = useParams();
       </DashboardLayout>
     );
   }
-
   const { user: u, stats, recentTransactions, loans, savingsGoals } = details;
   const status = getStatus(u);
   return(
@@ -132,7 +127,6 @@ const { id } = useParams();
               </>
             ))}
         </div>
-
         <div className="profile-details">
           <div className="profile-info">
             <h3>Account Details</h3>
@@ -163,7 +157,6 @@ const { id } = useParams();
               </div>
             )}
           </div>
-
           <div className="profile-info">
             <h3>Activity Summary</h3>
             <div className="info-row">
@@ -183,7 +176,6 @@ const { id } = useParams();
               <strong>{money(stats.loan.total)}</strong>
             </div>
           </div>
-
           <div className="profile-info">
             <h3>Loans</h3>
             {loans.length === 0 ? (
@@ -203,7 +195,6 @@ const { id } = useParams();
               ))
             )}
           </div>
-
           <div className="profile-info">
             <h3>Savings Goals</h3>
             {savingsGoals.length === 0 ? (
@@ -221,7 +212,6 @@ const { id } = useParams();
               ))
             )}
           </div>
-
           <div className="profile-info">
             <h3>Recent Transactions</h3>
             {recentTransactions.length === 0 ? (
@@ -242,7 +232,6 @@ const { id } = useParams();
           </div>
         </div>
       </section>
-
       {selectedAction && (
         <ActionModal
           isOpen
@@ -264,5 +253,4 @@ const { id } = useParams();
      </DashboardLayout>
   )
 }
-
 export default AdminUserDetail;
