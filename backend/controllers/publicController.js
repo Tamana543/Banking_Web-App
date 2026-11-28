@@ -5,14 +5,12 @@ import { isValidEmail, isValidText } from "../utils/inputValidation.js";
 export const sendContactMessage = async (req, res) => {
   try {
     const { name, email, message, website } = req.body;
-
     if (website) {
       return res.status(200).json({
         success: true,
         message: "Thanks! Your message has been sent.",
       });
     }
-
     if (
       !isValidText(name, 80) ||
       !isValidEmail(email) ||
@@ -25,13 +23,11 @@ export const sendContactMessage = async (req, res) => {
           "Please enter your name, a valid email and a message of up to 1000 characters.",
       });
     }
-
     await ContactMessage.create({
       name: name.trim(),
       email: email.trim().toLowerCase(),
       message: message.trim(),
     });
-
     res.status(201).json({
       success: true,
       message: "Thanks! Your message has been sent.",
@@ -44,21 +40,18 @@ export const sendContactMessage = async (req, res) => {
 export const subscribeNewsletter = async (req, res) => {
   try {
     const { email, website } = req.body;
-
     if (website) {
       return res.status(200).json({
         success: true,
         message: "You're subscribed.",
       });
     }
-
     if (!isValidEmail(email) || email.trim().length > 254) {
       return res.status(400).json({
         success: false,
         message: "Please enter a valid email address.",
       });
     }
-
     try {
       await Subscriber.create({ email: email.trim().toLowerCase() });
     } catch (error) {
@@ -67,7 +60,6 @@ export const subscribeNewsletter = async (req, res) => {
         throw error;
       }
     }
-
     res.status(200).json({ success: true, message: "You're subscribed." });
   } catch (error) {
     console.error("Newsletter error:", error);

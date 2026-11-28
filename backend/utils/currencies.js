@@ -1,6 +1,5 @@
 export const BASE_CURRENCY = "USD";
 export const RATES_NOTE = "Demo rates, not live market prices.";
-
 // demo currency equivalent prices 
 export const CURRENCIES = {
   USD: { name: "US Dollar", rate: 1, decimals: 2 },
@@ -12,7 +11,6 @@ export const CURRENCIES = {
   CAD: { name: "Canadian Dollar", rate: 1.37, decimals: 2 },
   AUD: { name: "Australian Dollar", rate: 1.52, decimals: 2 },
 };
-
 export const isSupportedCurrency = (code) =>
   typeof code === "string" &&
   Object.prototype.hasOwnProperty.call(CURRENCIES, code);

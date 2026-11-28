@@ -6,5 +6,4 @@ const requireAdmin = (req, res, next) => {
   }
   next();
 };
-
 export default requireAdmin;

@@ -20,7 +20,6 @@ const detectImageType = (buffer) => {
   }
   return null;
 };
-
 export const uploadAvatar = async (req, res) => {
   try {
     if (!req.file) {
@@ -38,14 +37,12 @@ export const uploadAvatar = async (req, res) => {
     }
     const key = crypto.randomBytes(16).toString("hex");
     const avatarPath = `/api/public/avatar/${key}`;
-
     await User.findByIdAndUpdate(req.user._id, {
       avatar: avatarPath,
       avatarKey: key,
       avatarType: type,
       avatarData: req.file.buffer,
     });
-
     res.status(200).json({
       success: true,
       message: "Profile photo updated.",

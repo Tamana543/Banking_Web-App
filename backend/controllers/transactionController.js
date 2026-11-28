@@ -5,7 +5,6 @@ import SavingsGoal from "../models/SavingsGoal.js";
 import { isValidPositiveAmount,isValidEmail,isValidText,isValidObjectId } from "../utils/inputValidation.js";
 const MAX_TAGS = 5;
 const MAX_TAG_LENGTH = 20;
-
 export const depositMoney = async (req, res) => {
   const session = await mongoose.startSession();
   try {
@@ -114,10 +113,8 @@ export const transferMoney = async (req,res)=>{
     }
      sender.balance -= amountNumber;
     receiver.balance += amountNumber;
-
     await sender.save({ session });
     await receiver.save({ session });
-
     const [senderTransaction] = await Transaction.create(
       [
         {
@@ -140,9 +137,7 @@ export const transferMoney = async (req,res)=>{
     );
     // special ID generator 
     const transactionId = `TX-${senderTransaction._id.toString().slice(-8).toUpperCase()}`;
-
     await session.commitTransaction();
-
        res.status(200).json({
         success: true,
         message: "Transfer successful.",

@@ -7,7 +7,6 @@ import { isSupportedCurrency } from "../utils/currencies.js";
 import Transaction from "../models/Transaction.js";
 import SavingsGoal from "../models/SavingsGoal.js";
 import Subscriber from "../models/Subscriber.js";
-
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOGIN_LOCK_DURATION = 15 * 60 * 1000;
 const publicUser = (user) => ({
@@ -446,7 +445,6 @@ export const changePin = async (req, res) => {
     });
   }
 };
-
 export const updateDisplayCurrency = async (req, res) =>{
   try {
     const { currency } = req.body;
@@ -471,8 +469,6 @@ export const updateDisplayCurrency = async (req, res) =>{
     });
   }
 };
-
-
 export const deleteAccount = async (req, res) => {
    const session = await mongoose.startSession();
   try {
@@ -499,7 +495,6 @@ export const deleteAccount = async (req, res) => {
         message: "Password is incorrect.",
       });
     }
-
     session.startTransaction();
      const fresh = await User.findById(user._id).session(session);
     if (Math.round(fresh.balance * 100) > 0) {
@@ -523,9 +518,7 @@ export const deleteAccount = async (req, res) => {
           "You have a pending or unpaid loan. Resolve it before closing your account.",
       });
     }
-
     const { _id: userId, email } = fresh;
-
     await SavingsGoal.deleteMany({ user: userId }, { session });
     await Transaction.deleteMany({ user: userId }, { session });
     // other people's history should not keep this person's email
@@ -541,9 +534,7 @@ export const deleteAccount = async (req, res) => {
     );
     await Subscriber.deleteMany({ email }, { session });
     await User.deleteOne({ _id: userId }, { session });
-
     await session.commitTransaction();
-
     return res.status(200).json({
       message: "Your account has been deleted.",
     });

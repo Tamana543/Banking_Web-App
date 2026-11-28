@@ -6,7 +6,6 @@ import { isValidObjectId } from "../utils/inputValidation.js";
 import AuditLog from "../models/AuditLog.js";
 import ContactMessage from "../models/ContactMessage.js";
 import Subscriber from "../models/Subscriber.js";
-
 const recordAudit = async (entry, session = null) => {
   if (session) {
     await AuditLog.create([entry], { session });
@@ -23,7 +22,6 @@ const TRANSACTION_TYPES = ["deposit", "withdrawal", "transfer", "loan"];
 const TRANSACTION_STATUSES = ["pending", "completed", "failed", "approved", "rejected"];
 const ALLOWED_RANGES = [7, 30, 90];
 const AUDIT_ACTIONS = [ "loan_approved", "loan_rejected", "user_suspended", "user_reactivated", "user_unlocked",];
-
 export const getAllUsers = async (req, res) => {
   try {
     const page = Math.max(parseInt(req.query.page) || 1, 1);
@@ -51,7 +49,6 @@ export const getAllUsers = async (req, res) => {
     });
   }
 };
-
 export const getAllLoans = async (req, res) => {
   try {
       const filter = { type: "loan" };
@@ -83,7 +80,6 @@ export const getAllLoans = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const approveLoan = async (req, res) => {
   const session = await mongoose.startSession();
   try {
@@ -152,7 +148,6 @@ export const approveLoan = async (req, res) => {
     session.endSession();
   }
 };
-
 export const rejectLoan = async (req, res) => {
   try {
     if (!isValidObjectId(req.params.id)) {
@@ -198,13 +193,11 @@ export const rejectLoan = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const getAllTransactions = async (req, res) => {
   try {
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 100);
     const filter = {};
-
     if (req.query.type !== undefined) {
       if (!TRANSACTION_TYPES.includes(req.query.type)) {
         return res.status(400).json({
@@ -223,7 +216,6 @@ export const getAllTransactions = async (req, res) => {
       }
       filter.status = req.query.status;
     }
-
     const [transactions, total] = await Promise.all([
       Transaction.find(filter)
         .populate("user", "firstName lastName email")
@@ -232,7 +224,6 @@ export const getAllTransactions = async (req, res) => {
         .limit(limit),
       Transaction.countDocuments(filter),
     ]);
-
     res.status(200).json({
       success: true,
       transactions,
@@ -245,7 +236,6 @@ export const getAllTransactions = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const suspendUser = async (req, res) => {
   try {
     if (!isValidObjectId(req.params.id)) {
@@ -284,7 +274,6 @@ export const suspendUser = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const reactivateUser = async (req, res) => {
   try {
     if (!isValidObjectId(req.params.id)) {
@@ -322,7 +311,6 @@ export const reactivateUser = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const unlockUser = async (req, res) => {
   try {
     if (!isValidObjectId(req.params.id)) {
@@ -362,7 +350,6 @@ export const unlockUser = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const getUserDetails = async (req,res)=>{
   try {
     if (!isValidObjectId(req.params.id)) {
@@ -372,7 +359,6 @@ export const getUserDetails = async (req,res)=>{
       });
     }
     const userId = new mongoose.Types.ObjectId(req.params.id);
-
     const [user, totals, recentTransactions, loans, savingsGoals] =
       await Promise.all([
         User.findById(userId).select(
@@ -409,7 +395,6 @@ export const getUserDetails = async (req,res)=>{
         message: "User not found.",
       });
     }
-
     const stats = {
       deposit: { count: 0, total: 0 },
       withdrawal: { count: 0, total: 0 },
@@ -421,7 +406,6 @@ export const getUserDetails = async (req,res)=>{
         stats[row._id] = { count: row.count, total: row.total };
       }
     });
-
     res.status(200).json({
       success: true,
       user,
@@ -435,7 +419,6 @@ export const getUserDetails = async (req,res)=>{
     res.status(500).json({ success: false, message: "Server error." });
   }
 }
-
 export const getPlatformStats = async (req, res) => {
   try {
      const now = new Date();
@@ -509,7 +492,6 @@ export const getPlatformStats = async (req, res) => {
         month[row._id] = { count: row.count, total: row.total };
       }
     });
-
     res.status(200).json({
       success: true,
       users: {
@@ -544,7 +526,6 @@ export const getPlatformStats = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 }
-
 export const getPlatformAnalytics = async (req, res) => {
   try {
     const days = Number(req.query.days ?? 30);
@@ -554,7 +535,6 @@ export const getPlatformAnalytics = async (req, res) => {
         message: "Invalid range.",
       });
     }
-
     let timezone = "UTC";
     if (req.query.tz !== undefined) {
       try {
@@ -570,12 +550,10 @@ export const getPlatformAnalytics = async (req, res) => {
         });
       }
     }
-
     const todayLocal = new Intl.DateTimeFormat("en-CA", {
       timeZone: timezone,
     }).format(new Date());
     const base = new Date(`${todayLocal}T12:00:00Z`);
-
     const series = [];
     for (let i = days - 1; i >= 0; i--) {
       const d = new Date(base);
@@ -591,11 +569,9 @@ export const getPlatformAnalytics = async (req, res) => {
     const indexByDate = Object.fromEntries(
       series.map((row, i) => [row.date, i])
     );
-
     // loose lower bound, one day earlier than needed, so it is safe for every time zone
     const since = new Date(`${series[0].date}T00:00:00Z`);
     since.setUTCDate(since.getUTCDate() - 1);
-
     const dayExpr = {
       $dateToString: {
         format: "%Y-%m-%d",
@@ -603,7 +579,6 @@ export const getPlatformAnalytics = async (req, res) => {
         timezone,
       },
     };
-
     const [signups, moved, loanRows] = await Promise.all([
       User.aggregate([
         {
@@ -640,12 +615,10 @@ export const getPlatformAnalytics = async (req, res) => {
         },
       ]),
     ]);
-
     signups.forEach((row) => {
       const i = indexByDate[row._id];
       if (i !== undefined) series[i].newUsers = row.count;
     });
-
     const seriesKey = {
       deposit: "deposits",
       withdrawal: "withdrawals",
@@ -662,7 +635,6 @@ export const getPlatformAnalytics = async (req, res) => {
         typeCounts[row._id.type] += row.count;
       }
     });
-
     const loans = {
       pending: { count: 0, total: 0 },
       approved: { count: 0, total: 0 },
@@ -675,7 +647,6 @@ export const getPlatformAnalytics = async (req, res) => {
         loans[row._id.status].total += row.total;
       }
     });
-
     res
       .status(200)
       .json({ success: true, days, timezone, series, typeCounts, loans });
@@ -684,13 +655,11 @@ export const getPlatformAnalytics = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const getAuditLogs = async (req, res) => {
   try {
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 100);
     const filter = {};
-
     if (req.query.action !== undefined) {
       if (!AUDIT_ACTIONS.includes(req.query.action)) {
         return res.status(400).json({
@@ -700,7 +669,6 @@ export const getAuditLogs = async (req, res) => {
       }
       filter.action = req.query.action;
     }
-
     const [logs, total] = await Promise.all([
       AuditLog.find(filter)
         .populate("admin", "firstName lastName email")
@@ -710,7 +678,6 @@ export const getAuditLogs = async (req, res) => {
         .limit(limit),
       AuditLog.countDocuments(filter),
     ]);
-
     res.status(200).json({
       success: true,
       logs,
@@ -723,25 +690,21 @@ export const getAuditLogs = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const getContactMessages = async (req, res) => {
   try {
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 100);
-
     const [messages, total, unread] = await Promise.all([
       ContactMessage.find() .sort({ createdAt: -1 }) .skip((page - 1) * limit) .limit(limit),
       ContactMessage.countDocuments(),
       ContactMessage.countDocuments({ isRead: false }),
     ]);
-
     res.status(200).json({ success: true, messages, total, unread, page, pages: Math.ceil(total / limit), });
   } catch (error) {
     console.error("Admin get messages error:", error);
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const markMessageRead = async (req, res) => {
   try {
     if (!isValidObjectId(req.params.id)) {
@@ -767,7 +730,6 @@ export const markMessageRead = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-
 export const getSubscribers = async (req, res) => {
   try {
     const page = Math.max(parseInt(req.query.page) || 1, 1);

@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-
 const contactMessageSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 80 },
@@ -15,7 +14,5 @@ const contactMessageSchema = new mongoose.Schema(
   },
   { timestamps: { createdAt: true, updatedAt: false } }
 );
-
 const ContactMessage = mongoose.model("ContactMessage", contactMessageSchema);
-
 export default ContactMessage;

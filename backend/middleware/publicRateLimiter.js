@@ -1,5 +1,4 @@
 import rateLimit from "express-rate-limit";
-
 export const contactRateLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   limit: 5,
@@ -9,7 +8,6 @@ export const contactRateLimiter = rateLimit({
     message: "Too many messages. Please try again later.",
   },
 });
-
 export const newsletterRateLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   limit: 10,

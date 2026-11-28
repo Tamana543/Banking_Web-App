@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-
 const subscriberSchema = new mongoose.Schema(
   {
     email: {
@@ -13,7 +12,5 @@ const subscriberSchema = new mongoose.Schema(
   },
   { timestamps: { createdAt: true, updatedAt: false } }
 );
-
 const Subscriber = mongoose.model("Subscriber", subscriberSchema);
-
 export default Subscriber;

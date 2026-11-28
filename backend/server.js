@@ -12,7 +12,6 @@ import savingsGoalRoutes from "./routes/savingsGoalRoutes.js"
 import adminRoutes from "./routes/adminRoutes.js";
 import publicRoutes from "./routes/publicRoutes.js";
 import currencyRoutes from "./routes/currencyRoutes.js";
-
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
 dotenv.config();
 connectDB();
@@ -22,7 +21,6 @@ app.use( helmet({ crossOriginResourcePolicy: { policy: "cross-origin" }, }) );
 const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
   .split(",")
   .map((origin) => origin.trim());
-
 app.use(
   cors({
     origin(origin, callback) {
@@ -52,7 +50,6 @@ app.use("/api/public", publicRoutes);
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found." });
 });
-
 // global error handler
 app.use((err, req, res, next) => {
   if (err.type === "entity.parse.failed") {

@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-
 const transactionSchema = new mongoose.Schema(
   {
     user: {
@@ -7,7 +6,6 @@ const transactionSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
-
     type: {
       type: String,
       enum: [
@@ -18,18 +16,15 @@ const transactionSchema = new mongoose.Schema(
       ],
       required: true,
     },
-
     amount: {
       type: Number,
       required: true,
       min: 0,
     },
-
     description: {
       type: String,
       default: "",
     },
-
         status: {
       type: String,
       enum: ["pending", "completed", "failed", "approved", "rejected"],
@@ -74,5 +69,4 @@ const Transaction = mongoose.model(
   "Transaction",
   transactionSchema
 );
-
 export default Transaction;
