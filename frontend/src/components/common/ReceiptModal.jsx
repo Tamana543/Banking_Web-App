@@ -1,14 +1,8 @@
 import { useState } from "react";
 import jsPDF from "jspdf";
-import jsPDF from "jspdf";
-import QRCode from "qrcode"
 import QRCode from "qrcode"
 import "../../styles/components/receipt_modal.css";
-function ReceiptModal({
-  isOpen,
-  receipt,
-  onClose,
-}) {
+function ReceiptModal({ isOpen, receipt, onClose, }) {
         const [copied,setCopied] = useState(false)
         if (!isOpen || !receipt) return null;
           const copyTransactionId = async () => {
@@ -22,7 +16,6 @@ function ReceiptModal({
           console.error(error);
         }
       };
-
    const downloadReciept = async () => {
            const [{ default: jsPDF }, { default: QRCode }] = await Promise.all([
         import("jspdf"),
@@ -35,7 +28,6 @@ function ReceiptModal({
         .replaceAll("-", "")
         .slice(-8)
         .toUpperCase();
-
       
       // QR DATA (JSON)
       
@@ -52,7 +44,6 @@ function ReceiptModal({
         null,
         2
       );
-
       const qrImage = await QRCode.toDataURL(qrData, {
         width: 220,
         margin: 1,
@@ -61,133 +52,91 @@ function ReceiptModal({
           light: "#FFFFFF",
         },
       });
-
       
       // Header
       
       doc.setFillColor(17, 17, 17);
       doc.rect(0, 0, width, 42, "F");
-
       doc.setFont("helvetica", "bold");
       doc.setFontSize(28);
       doc.setTextColor(212, 175, 55);
-
       doc.text("BANKIST PRO", width / 2, 18, {
         align: "center",
       });
-
       doc.setFontSize(10);
       doc.setTextColor(230);
-
       doc.text("PREMIUM DIGITAL BANKING", width / 2, 29, {
         align: "center",
       });
-
       
       // Gold Divider
       
       doc.setDrawColor(212, 175, 55);
       doc.setLineWidth(0.8);
-
       doc.line(18, 48, 192, 48);
-
       
       // Receipt Number
       
       doc.setFont("helvetica", "bold");
       doc.setFontSize(11);
       doc.setTextColor(80);
-
       doc.text("Receipt No.", 20, 60);
-
       doc.setFont("helvetica", "normal");
       doc.setTextColor(20);
-
       doc.text(receipt.transactionId, 60, 60);
-
       
       // VERIFIED Badge
       
       doc.setFillColor(67, 181, 129);
-
-      doc.roundedRect(
-        145,
-        53,
-        42,
-        10,
-        2,
-        2,
-        "F"
-      );
-
+      doc.roundedRect( 145, 53, 42, 10, 2, 2, "F" );
       doc.setFontSize(9);
       doc.setTextColor(255);
-
       doc.text("VERIFIED", 166, 60, {
         align: "center",
       });
-
       
       // Body
       
       let y = 80;
-
       const drawRow = (label, value) => {
         doc.setFont("helvetica", "bold");
         doc.setFontSize(11);
         doc.setTextColor(90);
-
         doc.text(label, 20, y);
-
         doc.setFont("helvetica", "normal");
         doc.setTextColor(20);
-
         doc.text(String(value), 75, y);
-
         y += 16;
       };
-
       drawRow("Recipient", receipt.recipient);
-
       drawRow(
         "Amount",
         `$${Number(receipt.amount).toLocaleString()}`
       );
-
       drawRow(
         "Status",
         receipt.status.toUpperCase()
       );
-
       drawRow(
         "Date",
         new Date(receipt.date).toLocaleString()
       );
-
       
       // Divider
       
       doc.setDrawColor(220);
-
       doc.line(20, y, 190, y);
-
       y += 18;
-
       
       // Verification Code
       
       doc.setFont("helvetica", "bold");
       doc.setTextColor(90);
-
       doc.text("Verification Code", 20, y);
-
       doc.setFont("courier", "bold");
       doc.setTextColor(212, 175, 55);
-
       doc.text(`BKP-${verificationCode}`, 20, y + 10);
-
       y += 28;
-
       
       // QR Code
       
@@ -199,10 +148,8 @@ function ReceiptModal({
         70,
         70
       );
-
       doc.setFontSize(9);
       doc.setTextColor(120);
-
       doc.text(
         "Scan to view transaction details",
         width / 2,
@@ -211,13 +158,11 @@ function ReceiptModal({
           align: "center",
         }
       );
-
       
       // Footer
       
       doc.setFontSize(8);
       doc.setTextColor(150);
-
       doc.text(
         "© 2026 Bankist Pro",
         width / 2,
@@ -226,7 +171,6 @@ function ReceiptModal({
           align: "center",
         }
       );
-
       
       // Save PDF
       
