@@ -6,7 +6,7 @@ import App from "./App.jsx";
 import { ToastProvider } from "./context/ToastContext.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
-    <React.StrictMode>
+  <React.StrictMode>
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
@@ -14,5 +14,5 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         </BrowserRouter>
       </ToastProvider>
     </AuthProvider>
-  </React.StrictMode>
+  </React.StrictMode>,
 );

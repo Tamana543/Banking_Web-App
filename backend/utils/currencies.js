@@ -1,6 +1,6 @@
 export const BASE_CURRENCY = "USD";
 export const RATES_NOTE = "Demo rates, not live market prices.";
-// demo currency equivalent prices 
+// demo currency equivalent prices
 export const CURRENCIES = {
   USD: { name: "US Dollar", rate: 1, decimals: 2 },
   EUR: { name: "Euro", rate: 0.92, decimals: 2 },

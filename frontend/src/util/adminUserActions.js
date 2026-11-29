@@ -5,7 +5,8 @@ export const ACTIONS = {
     submitText: "Suspend",
     success: "Account suspended.",
     run: suspendUser,
-    warning: "They will be signed out immediately and cannot log in until you reactivate the account.",
+    warning:
+      "They will be signed out immediately and cannot log in until you reactivate the account.",
   },
   reactivate: {
     title: "Reactivate Account",
@@ -19,7 +20,8 @@ export const ACTIONS = {
     submitText: "Unlock",
     success: "Account unlocked.",
     run: unlockUser,
-    warning: "This clears the login and PIN lockouts so they can try again right away.",
+    warning:
+      "This clears the login and PIN lockouts so they can try again right away.",
   },
 };
 export const getStatus = (u) => {

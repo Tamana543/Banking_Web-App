@@ -27,7 +27,7 @@ const userAction = async (id, action) => {
   }
   return data;
 };
-export const getAllUsers = async (page=1) => {
+export const getAllUsers = async (page = 1) => {
   const response = await fetch(`${API_URL}/users?page=${page}&limit=20`, {
     headers: {
       Authorization: `Bearer ${getToken()}`,
@@ -52,7 +52,11 @@ export const getAllLoans = async (status) => {
   }
   return data;
 };
-export const getAllTransactions = async ({ page = 1, type = "", status = "" } = {}) => {
+export const getAllTransactions = async ({
+  page = 1,
+  type = "",
+  status = "",
+} = {}) => {
   const params = new URLSearchParams({ page });
   if (type) params.set("type", type);
   if (status) params.set("status", status);
@@ -99,7 +103,7 @@ export const getPlatformAnalytics = async (days = 30) => {
       headers: {
         Authorization: `Bearer ${getToken()}`,
       },
-    }
+    },
   );
   const data = await response.json();
   if (!response.ok) {
@@ -120,7 +124,7 @@ export const getAuditLogs = async ({ page = 1, action = "" } = {}) => {
     throw new Error(data.message);
   }
   return data;
-}
+};
 export const getContactMessages = async (page = 1) => {
   const response = await fetch(`${API_URL}/messages?page=${page}`, {
     headers: {

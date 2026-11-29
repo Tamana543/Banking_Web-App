@@ -33,10 +33,7 @@ const savingsGoalSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
-const SavingsGoal = mongoose.model(
-  "SavingsGoal",
-  savingsGoalSchema
-);
+const SavingsGoal = mongoose.model("SavingsGoal", savingsGoalSchema);
 export default SavingsGoal;

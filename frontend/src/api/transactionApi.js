@@ -36,7 +36,7 @@ export const withdrawMoney = async (amount, pin) => {
       "Content-Type": "application/json",
       Authorization: `Bearer ${getToken()}`,
     },
-    body: JSON.stringify({ amount, pin, }),
+    body: JSON.stringify({ amount, pin }),
   });
   const data = await response.json();
   if (!response.ok) {
@@ -44,7 +44,7 @@ export const withdrawMoney = async (amount, pin) => {
   }
   return data;
 };
-export const transferMoney = async ( recipientEmail, amount, pin ) => {
+export const transferMoney = async (recipientEmail, amount, pin) => {
   const response = await fetch(`${API_URL}/transfer`, {
     method: "POST",
     headers: {
@@ -63,14 +63,14 @@ export const transferMoney = async ( recipientEmail, amount, pin ) => {
   }
   return data;
 };
-export const applyLoan = async ( amount, purpose, pin ) => {
+export const applyLoan = async (amount, purpose, pin) => {
   const response = await fetch(`${API_URL}/loan`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${getToken()}`,
     },
-    body: JSON.stringify({ amount, purpose, pin, }),
+    body: JSON.stringify({ amount, purpose, pin }),
   });
   const data = await response.json();
   if (!response.ok) {

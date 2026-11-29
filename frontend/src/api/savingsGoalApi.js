@@ -15,12 +15,11 @@ export const getSavingsGoals = async () => {
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message ||
-        "Failed to load savings goals."
+      error.response?.data?.message || "Failed to load savings goals.",
     );
   }
 };
-export const createSavingsGoal = async ( name, targetAmount, deadline ) => {
+export const createSavingsGoal = async (name, targetAmount, deadline) => {
   try {
     const response = await axios.post(
       API_URL,
@@ -31,20 +30,19 @@ export const createSavingsGoal = async ( name, targetAmount, deadline ) => {
       },
       {
         headers: getAuthHeaders(),
-      }
+      },
     );
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message ||
-        "Failed to create savings goal."
+      error.response?.data?.message || "Failed to create savings goal.",
     );
   }
 };
-export const addSavingsContribution = async ( goalId, amount, pin ) => {
+export const addSavingsContribution = async (goalId, amount, pin) => {
   try {
     const response = await axios.post(
-            `${API_BASE_URL}/api/transactions/savings-contribution`,
+      `${API_BASE_URL}/api/transactions/savings-contribution`,
       {
         goalId,
         amount,
@@ -52,29 +50,24 @@ export const addSavingsContribution = async ( goalId, amount, pin ) => {
       },
       {
         headers: getAuthHeaders(),
-      }
+      },
     );
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message ||
-        "Failed to add savings contribution."
+      error.response?.data?.message || "Failed to add savings contribution.",
     );
   }
 };
 export const deleteSavingsGoal = async (goalId) => {
   try {
-    const response = await axios.delete(
-      `${API_URL}/${goalId}`,
-      {
-        headers: getAuthHeaders(),
-      }
-    );
+    const response = await axios.delete(`${API_URL}/${goalId}`, {
+      headers: getAuthHeaders(),
+    });
     return response.data;
   } catch (error) {
     throw new Error(
-      error.response?.data?.message ||
-        "Failed to delete savings goal."
+      error.response?.data?.message || "Failed to delete savings goal.",
     );
   }
 };

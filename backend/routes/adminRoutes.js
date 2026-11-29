@@ -1,7 +1,23 @@
 import express from "express";
 import protect from "../middleware/authMiddleware.js";
 import requireAdmin from "../middleware/adminMiddleware.js";
-import { getAllUsers, getAllLoans, approveLoan, rejectLoan,getAllTransactions,suspendUser,reactivateUser,unlockUser,getUserDetails,getPlatformStats,getPlatformAnalytics, getAuditLogs,getContactMessages, markMessageRead, getSubscribers } from "../controllers/adminController.js";
+import {
+  getAllUsers,
+  getAllLoans,
+  approveLoan,
+  rejectLoan,
+  getAllTransactions,
+  suspendUser,
+  reactivateUser,
+  unlockUser,
+  getUserDetails,
+  getPlatformStats,
+  getPlatformAnalytics,
+  getAuditLogs,
+  getContactMessages,
+  markMessageRead,
+  getSubscribers,
+} from "../controllers/adminController.js";
 const router = express.Router();
 router.use(protect, requireAdmin);
 router.get("/loans", getAllLoans);

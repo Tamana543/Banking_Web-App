@@ -3,25 +3,19 @@ import User from "../models/User.js";
 const protect = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
-    if ( !authHeader || !authHeader.startsWith("Bearer ") ) {
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
-        message:
-          "Not authorized. Authentication token required.",
+        message: "Not authorized. Authentication token required.",
       });
     }
     const token = authHeader.split(" ")[1];
     if (!token) {
       return res.status(401).json({
-        message:
-          "Not authorized. Authentication token required.",
+        message: "Not authorized. Authentication token required.",
       });
     }
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
-    );
-    const user = await User.findById(decoded.id)
-      .select("+sessionVersion");
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.id).select("+sessionVersion");
     if (!user) {
       return res.status(401).json({
         message: "Not authorized.",
@@ -29,15 +23,13 @@ const protect = async (req, res, next) => {
     }
     if (
       typeof decoded.sessionVersion !== "number" ||
-      decoded.sessionVersion !==
-        (user.sessionVersion ?? 0)
+      decoded.sessionVersion !== (user.sessionVersion ?? 0)
     ) {
       return res.status(401).json({
-        message:
-          "Your session is no longer valid. Please log in again.",
+        message: "Your session is no longer valid. Please log in again.",
       });
     }
-      if (user.isSuspended) {
+    if (user.isSuspended) {
       return res.status(403).json({
         message: "Your account has been suspended.",
       });
@@ -47,20 +39,15 @@ const protect = async (req, res, next) => {
   } catch (error) {
     if (error.name === "TokenExpiredError") {
       return res.status(401).json({
-        message:
-          "Authentication token has expired.",
+        message: "Authentication token has expired.",
       });
     }
     if (error.name === "JsonWebTokenError") {
       return res.status(401).json({
-        message:
-          "Invalid authentication token.",
+        message: "Invalid authentication token.",
       });
     }
-    console.error(
-      "Authentication middleware error:",
-      error
-    );
+    console.error("Authentication middleware error:", error);
     return res.status(401).json({
       message: "Not authorized.",
     });

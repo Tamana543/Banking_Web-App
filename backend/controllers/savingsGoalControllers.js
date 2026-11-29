@@ -12,10 +12,7 @@ export const createSavingsGoal = async (req, res) => {
       });
     }
     // Validate target amount
-    if (
-      targetAmount === undefined ||
-      Number(targetAmount) <= 0
-    ) {
+    if (targetAmount === undefined || Number(targetAmount) <= 0) {
       return res.status(400).json({
         success: false,
         message: "Target amount must be greater than 0.",
@@ -57,10 +54,7 @@ export const createSavingsGoal = async (req, res) => {
       savingsGoal,
     });
   } catch (error) {
-    console.error(
-      "Create Savings Goal Error:",
-      error
-    );
+    console.error("Create Savings Goal Error:", error);
     res.status(500).json({
       success: false,
       message: "Server error.",
@@ -89,10 +83,7 @@ export const getSavingsGoals = async (req, res) => {
 export const addSavingsContribution = async (req, res) => {
   try {
     const { amount } = req.body;
-     if (
-      amount === undefined ||
-      Number(amount) <= 0
-    ) {
+    if (amount === undefined || Number(amount) <= 0) {
       return res.status(400).json({
         success: false,
         message: "Contribution amount must be greater than 0.",
@@ -115,35 +106,29 @@ export const addSavingsContribution = async (req, res) => {
         message: "This savings goal has already been completed.",
       });
     }
-    const remainingAmount = savingsGoal.targetAmount -  savingsGoal.currentAmount;
-     if (contributionAmount > remainingAmount) {
+    const remainingAmount =
+      savingsGoal.targetAmount - savingsGoal.currentAmount;
+    if (contributionAmount > remainingAmount) {
       return res.status(400).json({
         success: false,
         message: `You only need $${remainingAmount.toFixed(
-          2
+          2,
         )} to complete this goal.`,
       });
     }
     savingsGoal.currentAmount += contributionAmount;
-     if (
-      savingsGoal.currentAmount >=
-      savingsGoal.targetAmount
-    ) {
-      savingsGoal.currentAmount =
-        savingsGoal.targetAmount;
+    if (savingsGoal.currentAmount >= savingsGoal.targetAmount) {
+      savingsGoal.currentAmount = savingsGoal.targetAmount;
       savingsGoal.status = "completed";
     }
     await savingsGoal.save();
-     res.status(200).json({
+    res.status(200).json({
       success: true,
       message: "Savings contribution added successfully.",
       savingsGoal,
     });
   } catch (error) {
-    console.error(
-      "Add Savings Contribution Error:",
-      error
-    );
+    console.error("Add Savings Contribution Error:", error);
     res.status(500).json({
       success: false,
       message: "Server error.",
@@ -152,7 +137,7 @@ export const addSavingsContribution = async (req, res) => {
 };
 export const deleteSavingsGoal = async (req, res) => {
   try {
-        if (!isValidObjectId(req.params.id)) {
+    if (!isValidObjectId(req.params.id)) {
       return res.status(400).json({
         success: false,
         message: "Invalid savings goal.",

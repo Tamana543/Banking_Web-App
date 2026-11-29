@@ -2,7 +2,12 @@ import mongoose from "mongoose";
 import User from "../models/User.js";
 import Transaction from "../models/Transaction.js";
 import SavingsGoal from "../models/SavingsGoal.js";
-import { isValidPositiveAmount,isValidEmail,isValidText,isValidObjectId } from "../utils/inputValidation.js";
+import {
+  isValidPositiveAmount,
+  isValidEmail,
+  isValidText,
+  isValidObjectId,
+} from "../utils/inputValidation.js";
 const MAX_TAGS = 5;
 const MAX_TAG_LENGTH = 20;
 export const depositMoney = async (req, res) => {
@@ -30,7 +35,7 @@ export const depositMoney = async (req, res) => {
           status: "completed",
         },
       ],
-      { session }
+      { session },
     );
     await session.commitTransaction();
     res.status(200).json({
@@ -50,8 +55,8 @@ export const depositMoney = async (req, res) => {
     session.endSession();
   }
 };
-export const getTransactions = async (req,res)=>{
-   try {
+export const getTransactions = async (req, res) => {
+  try {
     const transactions = await Transaction.find({
       user: req.user._id,
     }).sort({ createdAt: -1 });
@@ -68,10 +73,10 @@ export const getTransactions = async (req,res)=>{
     });
   }
 };
-export const transferMoney = async (req,res)=>{
+export const transferMoney = async (req, res) => {
   const session = await mongoose.startSession();
   try {
-   const { recipientEmail, amount } = req.body;
+    const { recipientEmail, amount } = req.body;
     if (!isValidEmail(recipientEmail)) {
       return res.status(400).json({
         success: false,
@@ -111,7 +116,7 @@ export const transferMoney = async (req,res)=>{
         message: "Insufficient balance.",
       });
     }
-     sender.balance -= amountNumber;
+    sender.balance -= amountNumber;
     receiver.balance += amountNumber;
     await sender.save({ session });
     await receiver.save({ session });
@@ -133,23 +138,23 @@ export const transferMoney = async (req,res)=>{
           status: "completed",
         },
       ],
-      { session }
+      { session },
     );
-    // special ID generator 
+    // special ID generator
     const transactionId = `TX-${senderTransaction._id.toString().slice(-8).toUpperCase()}`;
     await session.commitTransaction();
-       res.status(200).json({
-        success: true,
-        message: "Transfer successful.",
-        balance: sender.balance,
-        receipt: {
-            transactionId,
-            recipient: receiver.email,
-            amount: amountNumber,
-            status: "Completed",
-            date: senderTransaction.createdAt,
-        },
-      });
+    res.status(200).json({
+      success: true,
+      message: "Transfer successful.",
+      balance: sender.balance,
+      receipt: {
+        transactionId,
+        recipient: receiver.email,
+        amount: amountNumber,
+        status: "Completed",
+        date: senderTransaction.createdAt,
+      },
+    });
   } catch (error) {
     await session.abortTransaction();
     console.error("Transfer Error:", error);
@@ -160,11 +165,11 @@ export const transferMoney = async (req,res)=>{
   } finally {
     session.endSession();
   }
-}
-export const withdrawMoney = async(req,res)=>{
+};
+export const withdrawMoney = async (req, res) => {
   const session = await mongoose.startSession();
   try {
-     const { amount } = req.body;
+    const { amount } = req.body;
     if (!isValidPositiveAmount(amount)) {
       return res.status(400).json({
         success: false,
@@ -181,7 +186,7 @@ export const withdrawMoney = async(req,res)=>{
         message: "Insufficient balance.",
       });
     }
-    user.balance -= amountNumber
+    user.balance -= amountNumber;
     await user.save({ session });
     const [transaction] = await Transaction.create(
       [
@@ -193,7 +198,7 @@ export const withdrawMoney = async(req,res)=>{
           status: "completed",
         },
       ],
-      { session }
+      { session },
     );
     await session.commitTransaction();
     res.status(200).json({
@@ -203,8 +208,8 @@ export const withdrawMoney = async(req,res)=>{
       transaction,
     });
   } catch (error) {
-     await session.abortTransaction();
-     console.error("Withdraw Error:", error);
+    await session.abortTransaction();
+    console.error("Withdraw Error:", error);
     res.status(500).json({
       success: false,
       message: "Server error.",
@@ -212,91 +217,85 @@ export const withdrawMoney = async(req,res)=>{
   } finally {
     session.endSession();
   }
-}
-export const applyLoan = async(req,res)=>{
+};
+export const applyLoan = async (req, res) => {
   const session = await mongoose.startSession();
   try {
-   const userId = req.user.id;
-        const { amount, purpose } = req.body;
-        if (!isValidPositiveAmount(amount)) {
-            return res.status(400).json({
-                message: "Invalid loan amount.",
-            });
-        }
-        const amountNumber = Number(amount);
-        if (!isValidText(purpose, 500)) {
-            return res.status(400).json({
-                message: "Loan purpose is required and must be under 500 characters.",
-            });
-        }
-        session.startTransaction();
-        const user = await User.findById(userId).session(session);
-        if (!user) {
-            await session.abortTransaction();
-            return res.status(404).json({
-                message: "User not found.",
-            });
-        }
-        // max loan two times greater than balance 
-        const maximumLoan = user.balance * 2;
-        if (amountNumber > maximumLoan) {
-            await session.abortTransaction();
-            return res.status(400).json({
-                message:
-                    `Maximum loan allowed is $${maximumLoan.toLocaleString()}.`,
-            });
-        }
-        // if there is an other loan do not give the new one
-         const activeLoan =
-              await Transaction.findOne({
-                user: userId,
-                type: "loan",
-                $or: [
-                    { status: "pending" },
-                    { status: "approved", repaidAt: null },
-                ],
-            }).session(session);
-        if (activeLoan) {
-            await session.abortTransaction();
-            return res.status(400).json({
-                message:
-                    "You already have an active loan.",
-            });
-        }
-                const [transaction] = await Transaction.create(
-              [
-                {
-                  user: userId,
-                  type: "loan",
-                  amount: amountNumber,
-                  description: purpose,
-                  status: "pending",
-                  isActiveLoan: true,
-                },
-              ],
-              { session }
-            );
-                await session.commitTransaction();
-        res.status(201).json({
-            message: "Loan request submitted. It is pending admin approval.",
-            transaction,
-        });
-} catch (error) {
-  await session.abortTransaction();
-    if (error.code === 11000) {
-    return res.status(409).json({
-      message: "You already have an active loan.",
+    const userId = req.user.id;
+    const { amount, purpose } = req.body;
+    if (!isValidPositiveAmount(amount)) {
+      return res.status(400).json({
+        message: "Invalid loan amount.",
+      });
+    }
+    const amountNumber = Number(amount);
+    if (!isValidText(purpose, 500)) {
+      return res.status(400).json({
+        message: "Loan purpose is required and must be under 500 characters.",
+      });
+    }
+    session.startTransaction();
+    const user = await User.findById(userId).session(session);
+    if (!user) {
+      await session.abortTransaction();
+      return res.status(404).json({
+        message: "User not found.",
+      });
+    }
+    // max loan two times greater than balance
+    const maximumLoan = user.balance * 2;
+    if (amountNumber > maximumLoan) {
+      await session.abortTransaction();
+      return res.status(400).json({
+        message: `Maximum loan allowed is $${maximumLoan.toLocaleString()}.`,
+      });
+    }
+    // if there is an other loan do not give the new one
+    const activeLoan = await Transaction.findOne({
+      user: userId,
+      type: "loan",
+      $or: [{ status: "pending" }, { status: "approved", repaidAt: null }],
+    }).session(session);
+    if (activeLoan) {
+      await session.abortTransaction();
+      return res.status(400).json({
+        message: "You already have an active loan.",
+      });
+    }
+    const [transaction] = await Transaction.create(
+      [
+        {
+          user: userId,
+          type: "loan",
+          amount: amountNumber,
+          description: purpose,
+          status: "pending",
+          isActiveLoan: true,
+        },
+      ],
+      { session },
+    );
+    await session.commitTransaction();
+    res.status(201).json({
+      message: "Loan request submitted. It is pending admin approval.",
+      transaction,
     });
+  } catch (error) {
+    await session.abortTransaction();
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "You already have an active loan.",
+      });
+    }
+    console.error("Apply Loan Error:", error);
+    res.status(500).json({
+      message: "Server error.",
+    });
+  } finally {
+    session.endSession();
   }
-  console.error("Apply Loan Error:", error);
-  res.status(500).json({
-    message: "Server error.",
-  });
-} finally {
-  session.endSession();
-}
 };
-export const addMoneyToSavingsGoal = async (req,res)=>{
+export const addMoneyToSavingsGoal = async (req, res) => {
   const session = await mongoose.startSession();
   try {
     const { goalId, amount } = req.body;
@@ -307,7 +306,7 @@ export const addMoneyToSavingsGoal = async (req,res)=>{
         message: "Please provide a valid amount.",
       });
     }
-        if (!isValidObjectId(goalId)) {
+    if (!isValidObjectId(goalId)) {
       return res.status(400).json({
         success: false,
         message: "Invalid savings goal.",
@@ -323,8 +322,8 @@ export const addMoneyToSavingsGoal = async (req,res)=>{
         message: "User not found.",
       });
     }
-    // Users SavingGoals detection 
-     const savingsGoal = await SavingsGoal.findOne({
+    // Users SavingGoals detection
+    const savingsGoal = await SavingsGoal.findOne({
       _id: goalId,
       user: req.user._id,
     }).session(session);
@@ -340,8 +339,7 @@ export const addMoneyToSavingsGoal = async (req,res)=>{
       await session.abortTransaction();
       return res.status(400).json({
         success: false,
-        message:
-          "This savings goal has already been completed.",
+        message: "This savings goal has already been completed.",
       });
     }
     // account balance checker
@@ -352,29 +350,28 @@ export const addMoneyToSavingsGoal = async (req,res)=>{
         message: "Insufficient balance.",
       });
     }
-    const remainingAmount = savingsGoal.targetAmount - savingsGoal.currentAmount;
+    const remainingAmount =
+      savingsGoal.targetAmount - savingsGoal.currentAmount;
     // No contribution from exceeding target
     if (amountNumber > remainingAmount) {
       await session.abortTransaction();
       return res.status(400).json({
         success: false,
         message: `You only need $${remainingAmount.toFixed(
-          2
+          2,
         )} to complete this goal.`,
       });
     }
     user.balance -= amountNumber;
     savingsGoal.currentAmount += amountNumber;
     // Check if goal is now completed
-    if (
-      savingsGoal.currentAmount >= savingsGoal.targetAmount
-    ) {
+    if (savingsGoal.currentAmount >= savingsGoal.targetAmount) {
       savingsGoal.currentAmount = savingsGoal.targetAmount;
       savingsGoal.status = "completed";
     }
-     await user.save({ session });
+    await user.save({ session });
     await savingsGoal.save({ session });
-     // transaction records
+    // transaction records
     const [transaction] = await Transaction.create(
       [
         {
@@ -385,23 +382,19 @@ export const addMoneyToSavingsGoal = async (req,res)=>{
           status: "completed",
         },
       ],
-      { session }
+      { session },
     );
     await session.commitTransaction();
     res.status(200).json({
       success: true,
-      message:
-        "Money added to savings goal successfully.",
+      message: "Money added to savings goal successfully.",
       balance: user.balance,
       savingsGoal,
       transaction,
     });
   } catch (error) {
     await session.abortTransaction();
-    console.error(
-      "Add Money to Savings Goal Error:",
-      error
-    );
+    console.error("Add Money to Savings Goal Error:", error);
     res.status(500).json({
       success: false,
       message: "Server error.",
@@ -409,11 +402,11 @@ export const addMoneyToSavingsGoal = async (req,res)=>{
   } finally {
     session.endSession();
   }
-}
-export const repayLoan = async (req,res) => {
-   const session = await mongoose.startSession();
+};
+export const repayLoan = async (req, res) => {
+  const session = await mongoose.startSession();
   try {
-     const { amount } = req.body;
+    const { amount } = req.body;
     if (!isValidPositiveAmount(amount)) {
       return res.status(400).json({
         success: false,
@@ -441,8 +434,7 @@ export const repayLoan = async (req,res) => {
         message: "You have no active loan to repay.",
       });
     }
-    const remaining =
-      Math.round((loan.amount - loan.repaidAmount) * 100) / 100;
+    const remaining = Math.round((loan.amount - loan.repaidAmount) * 100) / 100;
     if (amountNumber > remaining) {
       await session.abortTransaction();
       return res.status(400).json({
@@ -481,7 +473,7 @@ export const repayLoan = async (req,res) => {
           status: "completed",
         },
       ],
-      { session }
+      { session },
     );
     await session.commitTransaction();
     res.status(200).json({
@@ -503,10 +495,10 @@ export const repayLoan = async (req,res) => {
   } finally {
     session.endSession();
   }
-}
-export const updateTransactionTags = async (req,res) => {
+};
+export const updateTransactionTags = async (req, res) => {
   try {
-     if (!isValidObjectId(req.params.id)) {
+    if (!isValidObjectId(req.params.id)) {
       return res.status(400).json({
         success: false,
         message: "Invalid transaction.",
@@ -547,7 +539,7 @@ export const updateTransactionTags = async (req,res) => {
     const transaction = await Transaction.findOneAndUpdate(
       { _id: req.params.id, user: req.user._id },
       { tags: cleaned },
-      { returnDocument: "after" }
+      { returnDocument: "after" },
     );
     if (!transaction) {
       return res.status(404).json({
@@ -557,7 +549,7 @@ export const updateTransactionTags = async (req,res) => {
     }
     res.status(200).json({ success: true, transaction });
   } catch (error) {
-    console.error("Update tags error:", error)
-    res.status(500).json({success: false, message: "Sever Error"})
+    console.error("Update tags error:", error);
+    res.status(500).json({ success: false, message: "Sever Error" });
   }
-}
+};

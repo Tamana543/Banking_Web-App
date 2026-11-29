@@ -5,8 +5,7 @@ const pinRateLimiter = rateLimit({
   standardHeaders: "draft-8",
   legacyHeaders: false,
   message: {
-    message:
-      "Too many PIN-protected requests. Please try again later.",
+    message: "Too many PIN-protected requests. Please try again later.",
   },
 });
 export default pinRateLimiter;

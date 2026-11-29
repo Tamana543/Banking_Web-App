@@ -13,4 +13,5 @@ const postJson = async (path, body) => {
   return data;
 };
 export const sendContactMessage = (payload) => postJson("/contact", payload);
-export const subscribeNewsletter = (payload) => postJson("/newsletter", payload);
+export const subscribeNewsletter = (payload) =>
+  postJson("/newsletter", payload);

@@ -12,7 +12,7 @@ const contactMessageSchema = new mongoose.Schema(
     message: { type: String, required: true, trim: true, maxlength: 1000 },
     isRead: { type: Boolean, default: false },
   },
-  { timestamps: { createdAt: true, updatedAt: false } }
+  { timestamps: { createdAt: true, updatedAt: false } },
 );
 const ContactMessage = mongoose.model("ContactMessage", contactMessageSchema);
 export default ContactMessage;

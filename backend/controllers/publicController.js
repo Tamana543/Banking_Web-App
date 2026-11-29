@@ -55,8 +55,8 @@ export const subscribeNewsletter = async (req, res) => {
     try {
       await Subscriber.create({ email: email.trim().toLowerCase() });
     } catch (error) {
-      
-      if (error.code !== 11000) {// already subscribed
+      if (error.code !== 11000) {
+        // already subscribed
         throw error;
       }
     }
@@ -73,7 +73,7 @@ export const getAvatar = async (req, res) => {
       return res.status(404).end();
     }
     const user = await User.findOne({ avatarKey: key }).select(
-      "+avatarData avatarType"
+      "+avatarData avatarType",
     );
     if (!user || !user.avatarData) {
       return res.status(404).end();

@@ -10,7 +10,7 @@ const subscriberSchema = new mongoose.Schema(
       maxlength: 254,
     },
   },
-  { timestamps: { createdAt: true, updatedAt: false } }
+  { timestamps: { createdAt: true, updatedAt: false } },
 );
 const Subscriber = mongoose.model("Subscriber", subscriberSchema);
 export default Subscriber;
