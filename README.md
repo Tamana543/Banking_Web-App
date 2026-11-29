@@ -103,3 +103,45 @@ route  ->  middleware  ->  controller  ->  model  ->  MongoDB
 | `ContactMessage` | Messages sent from the landing page |
 | `Subscriber` | Newsletter signups |
  
+
+### Key design decisions
+ 
+- **Money moves inside MongoDB transactions.** A transfer debits one account, credits another and writes both history records, or does none of it. Two requests arriving at once can't both spend the same balance.
+- **Loans are admin-gated.** Requesting a loan creates a pending record and moves no money. Approval credits the balance in a single transaction, and approving twice is impossible.
+- **One active loan per user** is enforced by a unique partial index in the database, not only in code.
+- **Roles are read from the database on every request,** not from the token, so demoting or suspending someone takes effect immediately.
+- **Sessions are revocable.** Each token carries a session version, and logging out, changing a password, or being suspended bumps it.
+- **Display-only currency.** Amounts are stored in USD; other currencies are an approximate view. Letting users type amounts in another currency would risk rounding and confusion in the ledger.
+- **Avatars live in MongoDB,** served from a public route with an unguessable key. Only JPEG, PNG and WebP are accepted, checked by file content, and SVG is refused on purpose.
+---
+ 
+## Security
+ 
+- Passwords and PINs are stored hashed with bcrypt
+- JWTs expire, and the server checks a session version on every request
+- Rate limits on login, registration, PIN-protected actions, password changes, and the public forms
+- PIN lockout after 5 wrong attempts (15 minutes) and account lockout after repeated wrong passwords
+- Strict input validation on every endpoint, including defences against NoSQL operator injection
+- Resource ownership checks, so one user can't read or change another user's data
+- Admin routes protected by a role check on the server
+- `helmet` security headers, a CORS allowlist read from the environment, and a 10kb JSON body limit
+- A central error handler, so clients never see stack traces
+- CSV export neutralises spreadsheet formulas
+- Public forms use a hidden honeypot field and answer duplicate signups identically
+- Every admin decision is written to the audit log
+### Honest limitations
+ 
+- The JWT is kept in `localStorage`, which is common for single-page apps but exposed if the site ever has an XSS bug. An httpOnly-cookie setup would be the next hardening step.
+- There is no email service yet, so **password reset and email verification are not implemented**, and the newsletter only stores addresses.
+- Currency rates are demo values, not live prices.
+- Savings contributions appear as withdrawals in the history.
+- Security checks were done by hand (Postman and browser tests). There is no automated test suite yet.
+- On the free hosting plan the server sleeps when idle, so the first request can take up to a minute.
+---
+ 
+## Getting started
+ 
+### Prerequisites
+ 
+- Node.js 20 or newer
+- A MongoDB database that supports transactions. **MongoDB Atlas (the free tier) works.** A plain local standalone `mongod` does not, because transactions need a replica set.
