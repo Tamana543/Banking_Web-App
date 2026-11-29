@@ -58,3 +58,48 @@ A full-stack digital banking platform: accounts, PIN-protected money transfers, 
 - **All transactions** with filters and pages
 - **Activity log**: an append-only record of who did what and when
 - **Messages and newsletter subscribers** from the landing page forms
+### Landing page and polish
+- Responsive landing page with FAQ, contact form, and newsletter signup
+- Skeleton loaders, toasts, empty states, keyboard and screen-reader friendly components
+- A friendly 404 page, and a message while the free server wakes up
+---
+ 
+## Tech stack
+ 
+| Area | Technology |
+|---|---|
+| Frontend | React 19, Vite, React Router 7, Recharts, Lucide icons, jsPDF, qrcode |
+| Backend | Node.js 20+, Express 5 |
+| Database | MongoDB Atlas with Mongoose 9 |
+| Auth and security | JSON Web Tokens, bcryptjs, helmet, express-rate-limit, CORS allowlist, multer |
+| Hosting | Vercel (frontend), Render (backend), MongoDB Atlas (database), all on free plans |
+ 
+---
+ 
+## Architecture
+ 
+```mermaid
+flowchart LR
+    B["Browser<br/>React single-page app"] -- "HTTPS + Bearer token" --> A["Express API<br/>(Render)"]
+    A --> D[("MongoDB Atlas")]
+    V["Vercel<br/>static hosting"] -. "serves the app" .-> B
+```
+ 
+The backend follows an MVC-style layout. A request passes through:
+ 
+```
+route  ->  middleware  ->  controller  ->  model  ->  MongoDB
+          (rate limit, auth, role, PIN)
+```
+ 
+### Data model
+ 
+| Collection | Purpose |
+|---|---|
+| `User` | Profile, hashed password and PIN, balance, role, lock and suspension state, display currency, avatar |
+| `Transaction` | Deposits, withdrawals, transfers and loans, with status, tags, and loan repayment fields |
+| `SavingsGoal` | A user's savings targets and progress |
+| `AuditLog` | Append-only record of admin actions |
+| `ContactMessage` | Messages sent from the landing page |
+| `Subscriber` | Newsletter signups |
+ 
