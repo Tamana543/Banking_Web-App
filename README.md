@@ -145,3 +145,131 @@ route  ->  middleware  ->  controller  ->  model  ->  MongoDB
  
 - Node.js 20 or newer
 - A MongoDB database that supports transactions. **MongoDB Atlas (the free tier) works.** A plain local standalone `mongod` does not, because transactions need a replica set.
+
+### 1. Clone and install
+ 
+```bash
+git clone https://github.com/Tamana543/Banking_Web-App.git
+cd Banking_Web-App
+ 
+cd backend && npm install
+cd ../frontend && npm install
+```
+ 
+### 2. Configure the environment
+ 
+Create `backend/.env`:
+ 
+```env
+PORT=5000
+MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/bankistpro?retryWrites=true&w=majority
+JWT_SECRET=<a long random string>
+CLIENT_URL=http://localhost:5173
+```
+ 
+Generate a secret with:
+ 
+```bash
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+```
+ 
+Create `frontend/.env`:
+ 
+```env
+VITE_API_URL=http://localhost:5000
+```
+ 
+| Variable | Where | Meaning |
+|---|---|---|
+| `PORT` | backend | Port for the API (Render sets this itself) |
+| `MONGO_URI` | backend | MongoDB connection string, including the database name |
+| `JWT_SECRET` | backend | Secret used to sign tokens. Use a different one in production |
+| `CLIENT_URL` | backend | Allowed frontend origin(s), comma separated, no trailing slash |
+| `NODE_ENV` | backend | Set to `production` when deployed |
+| `VITE_API_URL` | frontend | Address of the API, no trailing slash. Built into the site |
+ 
+**Never commit `.env` files.** They are listed in `.gitignore`.
+ 
+### 3. Run it
+ 
+In two terminals:
+ 
+```bash
+# backend
+cd backend
+npm run dev
+ 
+# frontend
+cd frontend
+npm run dev
+```
+ 
+The app opens at http://localhost:5173 and the API at http://localhost:5000.
+ 
+### 4. Create an admin
+ 
+Admin accounts can't be created from the app, on purpose. Register a normal account, then in your database set that user's `role` field to `admin`, and log in again.
+ 
+---
+ 
+## Deployment
+ 
+| Part | Service | Setup |
+|---|---|---|
+| Database | MongoDB Atlas | A separate production database and a limited database user. Allow network access for the host |
+| Backend | Render (free web service) | Root directory `backend`, build `npm install`, start `npm start`, health check path `/`. Set `NODE_ENV`, `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` |
+| Frontend | Vercel | Root directory `frontend`, framework Vite, environment variable `VITE_API_URL`. `vercel.json` rewrites every path to `index.html` so refreshing a page works |
+ 
+After the first deploy, set `CLIENT_URL` on the backend to the exact frontend address and redeploy, or the browser will block the requests.
+ 
+---
+ 
+## Project structure
+ 
+```
+Banking_Web-App/
+├── backend/
+│   ├── config/          database connection
+│   ├── controllers/     auth, transactions, savings goals, admin, public forms, currency
+│   ├── middleware/      auth, admin role, PIN check, rate limiters, file upload
+│   ├── models/          User, Transaction, SavingsGoal, AuditLog, ContactMessage, Subscriber
+│   ├── routes/          route definitions
+│   ├── utils/           validation, token generation, password policy, currency table
+│   └── server.js
+├── frontend/
+│   ├── vercel.json
+│   └── src/
+│       ├── api/         one small module per backend area
+│       ├── components/  auth, common, dashboard, landing
+│       ├── context/     authentication and toast state
+│       ├── hooks/       API actions, transactions, exchange rates
+│       ├── pages/       user pages, plus admin/ for the admin panel
+│       ├── routes/      route table and route guards
+│       ├── styles/      global, page and responsive styles
+│       └── util/        validation, CSV and PDF export, insights, formatting
+├── docs/
+│   └── API.md           endpoint reference
+└── img/                 screenshots
+```
+ 
+---
+ 
+## API
+ 
+The full endpoint reference is in [docs/API.md](docs/API.md).
+ 
+---
+ 
+## Roadmap
+ 
+- Password reset and email verification, once an email service is added
+- Scheduled and recurring transfers
+- Real-time balance and notification updates with WebSockets
+- Automated tests
+- httpOnly-cookie sessions
+---
+ 
+## Author
+ 
+Built by **Tamana Farzami**. [GitHub](https://github.com/Tamana543)
+ 
