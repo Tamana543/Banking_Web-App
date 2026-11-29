@@ -57,15 +57,9 @@ function Login() {
       return;
     }
     try {
-      const data = await loginUser(
-        formData.email,
-        formData.password
-      );
+      const data = await loginUser(formData.email, formData.password);
       login(data.user, data.token);
-      showToast(
-        "Welcome back!",
-        "success"
-      );
+      showToast("Welcome back!", "success");
       navigate(data.user.role === "admin" ? "/admin" : "/dashboard");
     } catch (error) {
       const errorMessage = handleApiError(error);
@@ -73,10 +67,7 @@ function Login() {
         ...prev,
         form: errorMessage,
       }));
-      showToast(
-        errorMessage,
-        "error"
-      );
+      showToast(errorMessage, "error");
     }
   };
   return (
@@ -100,9 +91,7 @@ function Login() {
           </div>
         )}
         <div className="form-group">
-          <label htmlFor="login-email">
-            Email
-          </label>
+          <label htmlFor="login-email">Email</label>
           <input
             id="login-email"
             type="email"
@@ -114,25 +103,16 @@ function Login() {
             required
             aria-required="true"
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={
-              errors.email
-                ? "login-email-error"
-                : undefined
-            }
+            aria-describedby={errors.email ? "login-email-error" : undefined}
           />
           {errors.email && (
-            <span
-              id="login-email-error"
-              className="form-error"
-            >
+            <span id="login-email-error" className="form-error">
               {errors.email}
             </span>
           )}
         </div>
         <div className="form-group">
-          <label htmlFor="login-password">
-            Password
-          </label>
+          <label htmlFor="login-password">Password</label>
           <input
             id="login-password"
             type="password"
@@ -145,32 +125,21 @@ function Login() {
             aria-required="true"
             aria-invalid={Boolean(errors.password)}
             aria-describedby={
-              errors.password
-                ? "login-password-error"
-                : undefined
+              errors.password ? "login-password-error" : undefined
             }
           />
           {errors.password && (
-            <span
-              id="login-password-error"
-              className="form-error"
-            >
+            <span id="login-password-error" className="form-error">
               {errors.password}
             </span>
           )}
         </div>
-        <button
-          type="submit"
-          className="auth-btn"
-        >
+        <button type="submit" className="auth-btn">
           Login
         </button>
       </form>
       <div className="auth-footer">
-        Don't have an account?{" "}
-        <Link to="/register">
-          Create an account
-        </Link>
+        Don't have an account? <Link to="/register">Create an account</Link>
       </div>
     </AuthLayout>
   );

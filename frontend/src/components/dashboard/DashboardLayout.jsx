@@ -23,14 +23,8 @@ function DashboardLayout({ children }) {
         aria-expanded={sidebarOpen}
         aria-controls="dashboard-sidebar"
       />
-      <Sidebar
-        sidebarOpen={sidebarOpen}
-        setSidebarOpen={setSidebarOpen}
-      />
-      <main
-        className="dashboard"
-        id="main-content"
-      >
+      <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+      <main className="dashboard" id="main-content">
         {children}
       </main>
     </div>

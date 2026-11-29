@@ -1,45 +1,21 @@
 import "../../styles/dashboard/stats-card.css";
 import StatsCardsSkeleton from "../common/StatsSkeleton";
 import { useAuth } from "../../context/AuthContext";
-function StatsCards({
-  transactions,
-  loading = false,
-}) {
+function StatsCards({ transactions, loading = false }) {
   const { user } = useAuth();
   if (loading) {
     return <StatsCardsSkeleton />;
   }
   const currency = user?.currency || "$";
   const totalIncome = transactions
-    .filter(
-      (transaction) =>
-        transaction.type === "deposit"
-    )
-    .reduce(
-      (sum, transaction) =>
-        sum + Number(transaction.amount),
-      0
-    );
+    .filter((transaction) => transaction.type === "deposit")
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
   const totalExpenses = transactions
-    .filter(
-      (transaction) =>
-        transaction.type === "withdrawal"
-    )
-    .reduce(
-      (sum, transaction) =>
-        sum + Number(transaction.amount),
-      0
-    );
+    .filter((transaction) => transaction.type === "withdrawal")
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
   const totalTransfers = transactions
-    .filter(
-      (transaction) =>
-        transaction.type === "transfer"
-    )
-    .reduce(
-      (sum, transaction) =>
-        sum + Number(transaction.amount),
-      0
-    );
+    .filter((transaction) => transaction.type === "transfer")
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
   const totalTransactions = transactions.length;
   const formatAmount = (amount) =>
     amount.toLocaleString("en-US", {
@@ -47,11 +23,7 @@ function StatsCards({
       maximumFractionDigits: 2,
     });
   return (
-    <section
-      className="stats-cards"
-      aria-labelledby="financial-stats-title"
-    >
-      
+    <section className="stats-cards" aria-labelledby="financial-stats-title">
       <div className="stat-card income">
         <h3>Total Deposits</h3>
         <p
@@ -85,7 +57,7 @@ function StatsCards({
           className="stat-value"
           aria-label={`Total number of transactions: ${currency} ${totalTransactions}`}
         >
-           {totalTransactions}
+          {totalTransactions}
         </p>
       </div>
     </section>

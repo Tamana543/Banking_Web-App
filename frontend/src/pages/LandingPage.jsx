@@ -11,7 +11,6 @@ import Contact from "../components/landing/Contact";
 function LandingPage() {
   return (
     <main className="landing-page">
-     
       <Navbar />
       <Hero />
       <Features />

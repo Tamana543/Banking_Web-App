@@ -9,8 +9,8 @@ function Footer() {
             BANKIST <span>PRO</span>
           </Link>
           <p>
-            Simple, secure, and modern banking designed
-            to give you complete control of your financial future.
+            Simple, secure, and modern banking designed to give you complete
+            control of your financial future.
           </p>
           <div className="footer-socials">
             <a href="#" aria-label="Facebook">
@@ -27,7 +27,7 @@ function Footer() {
             </a>
           </div>
         </div>
-      <div className="footer-column">
+        <div className="footer-column">
           <h4>Banking</h4>
           <Link to="/dashboard">Dashboard</Link>
           <Link to="/transactions">Transactions</Link>
@@ -50,12 +50,8 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>
-          © {new Date().getFullYear()} Bankist Pro. All rights reserved.
-        </p>
-        <span>
-          Built with security, simplicity, and trust.
-        </span>
+        <p>© {new Date().getFullYear()} Bankist Pro. All rights reserved.</p>
+        <span>Built with security, simplicity, and trust.</span>
       </div>
     </footer>
   );

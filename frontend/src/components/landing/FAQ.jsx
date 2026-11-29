@@ -38,13 +38,13 @@ const faqs = [
   },
 ];
 function FAQ() {
-   const sectionRef = useRef(null);
+  const sectionRef = useRef(null);
   const [openIndex, setOpenIndex] = useState(0);
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     if (prefersReducedMotion) {
       section.classList.add("faq-visible");
@@ -57,48 +57,64 @@ function FAQ() {
           observer.unobserve(section);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
     observer.observe(section);
     return () => {
       observer.disconnect();
     };
   }, []);
-  return(
-    <section  ref={sectionRef} className="faq-section" id="faq" aria-labelledby="faq-heading">
-       <div className="faq-heading">
-          <span className="faq-label">QUESTIONS</span>
-          <h2 id="faq-heading">
-            Good to know <span>before you start.</span>
-          </h2>
-          <p>
-            Quick answers about accounts, security, loans and your data.
-          </p>
+  return (
+    <section
+      ref={sectionRef}
+      className="faq-section"
+      id="faq"
+      aria-labelledby="faq-heading"
+    >
+      <div className="faq-heading">
+        <span className="faq-label">QUESTIONS</span>
+        <h2 id="faq-heading">
+          Good to know <span>before you start.</span>
+        </h2>
+        <p>Quick answers about accounts, security, loans and your data.</p>
       </div>
       <div className="faq-list">
-          {faqs.map((item, index) => {
-            const isOpen = openIndex === index;
-            return (
+        {faqs.map((item, index) => {
+          const isOpen = openIndex === index;
+          return (
+            <div
+              key={item.question}
+              className={`faq-item ${isOpen ? "open" : ""}`}
+            >
+              <h3>
+                <button
+                  type="button"
+                  id={`faq-button-${index}`}
+                  className="faq-question"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${index}`}
+                  onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                >
+                  <span>{item.question}</span>
+                  <span className="faq-icon" aria-hidden="true">
+                    +
+                  </span>
+                </button>
+              </h3>
               <div
-                key={item.question}
-                className={`faq-item ${isOpen ? "open" : ""}`}
+                id={`faq-panel-${index}`}
+                role="region"
+                aria-labelledby={`faq-button-${index}`}
+                aria-hidden={!isOpen}
+                className="faq-answer"
               >
-                <h3>
-                  <button type="button" id={`faq-button-${index}`} className="faq-question" aria-expanded={isOpen} aria-controls={`faq-panel-${index}`} onClick={() => setOpenIndex(isOpen ? -1 : index)} >
-                    <span>{item.question}</span>
-                    <span className="faq-icon" aria-hidden="true">
-                      +
-                    </span>
-                  </button>
-                </h3>
-                <div id={`faq-panel-${index}`} role="region" aria-labelledby={`faq-button-${index}`} aria-hidden={!isOpen} className="faq-answer" >
-                  <div className="faq-answer-inner">
-                    <p>{item.answer}</p>
-                  </div>
+                <div className="faq-answer-inner">
+                  <p>{item.answer}</p>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

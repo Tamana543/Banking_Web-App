@@ -6,41 +6,51 @@ import useRates from "../hooks/useRates";
 import { convert, formatCurrency } from "../util/currency";
 import "../styles/converter.css";
 import "../styles/responsive.css";
-function Converter(){
- const { user } = useAuth();
+function Converter() {
+  const { user } = useAuth();
   const rates = useRates();
   const [amount, setAmount] = useState("100");
   const [from, setFrom] = useState("USD");
   const [to, setTo] = useState(
     user?.displayCurrency && user.displayCurrency !== "USD"
       ? user.displayCurrency
-      : "EUR"
+      : "EUR",
   );
   const currencies = rates?.currencies;
   const codes = currencies ? Object.keys(currencies) : [];
   const numeric = Number(amount);
   const valid = amount !== "" && Number.isFinite(numeric) && numeric >= 0;
-  const result = valid && currencies ? convert(numeric, from, to, currencies) : null;
+  const result =
+    valid && currencies ? convert(numeric, from, to, currencies) : null;
   const unitRate = currencies ? convert(1, from, to, currencies) : null;
   const swap = () => {
     setFrom(to);
     setTo(from);
   };
-  return(
-     <DashboardLayout>
-          <DashboardHeader/>
-          <section className="converter-page">
-               <h2>Currency Converter</h2>
-               <p className="converter-subtitle">
-               See roughly what an amount is worth in another currency.
-               </p>
-               {!rates ? (
+  return (
+    <DashboardLayout>
+      <DashboardHeader />
+      <section className="converter-page">
+        <h2>Currency Converter</h2>
+        <p className="converter-subtitle">
+          See roughly what an amount is worth in another currency.
+        </p>
+        {!rates ? (
           <p>Loading rates...</p>
         ) : (
           <div className="converter-card">
             <div className="converter-field converter-amount">
               <label htmlFor="converter-amount">Amount</label>
-              <input id="converter-amount" type="number" min="0" max="1000000000000" step="any" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
+              <input
+                id="converter-amount"
+                type="number"
+                min="0"
+                max="1000000000000"
+                step="any"
+                inputMode="decimal"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+              />
             </div>
             <div className="converter-row">
               <div className="converter-field">
@@ -82,9 +92,7 @@ function Converter(){
             </div>
             {result !== null && (
               <div className="converter-result" aria-live="polite">
-                <p>
-                  {formatCurrency(numeric, from, currencies)} is about
-                </p>
+                <p>{formatCurrency(numeric, from, currencies)} is about</p>
                 <h3>{formatCurrency(result, to, currencies)}</h3>
                 {unitRate !== null && (
                   <small>
@@ -102,8 +110,8 @@ function Converter(){
             </span>
           </div>
         )}
-          </section>
-     </DashboardLayout>
-  )
+      </section>
+    </DashboardLayout>
+  );
 }
-export default Converter
+export default Converter;

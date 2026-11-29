@@ -11,7 +11,7 @@ function BalanceCard({ loading = false }) {
   }
   const currency = user?.currency || "$";
   const balance = user?.balance ?? 0;
-    const displayCurrency = user?.displayCurrency || "USD";
+  const displayCurrency = user?.displayCurrency || "USD";
   const converted =
     displayCurrency !== "USD" && rates
       ? convert(balance, "USD", displayCurrency, rates.currencies)
@@ -20,22 +20,14 @@ function BalanceCard({ loading = false }) {
     converted !== null
       ? formatCurrency(converted, displayCurrency, rates.currencies)
       : null;
-  const formattedBalance = balance.toLocaleString(
-    "en-US",
-    {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }
-  );
+  const formattedBalance = balance.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
   return (
-    <section
-      className="balance-card"
-      aria-labelledby="balance-card-title"
-    >
+    <section className="balance-card" aria-labelledby="balance-card-title">
       <div className="card-top">
-        <span className="bank-name">
-          BANKIST PRO
-        </span>
+        <span className="bank-name">BANKIST PRO</span>
         <span
           className="currency-badge"
           aria-label={`Account currency: ${currency}`}
@@ -44,13 +36,8 @@ function BalanceCard({ loading = false }) {
         </span>
       </div>
       <div className="balance-content">
-        <span className="portfolio-tag">
-          PREMIUM ACCOUNT
-        </span>
-        <h2
-          id="balance-card-title"
-          className="balance-label"
-        >
+        <span className="portfolio-tag">PREMIUM ACCOUNT</span>
+        <h2 id="balance-card-title" className="balance-label">
           Total Portfolio Value
         </h2>
         <p
@@ -71,16 +58,9 @@ function BalanceCard({ loading = false }) {
           +12.4% this month
         </p>
       </div>
-      <div
-        className="card-bottom"
-        aria-hidden="true"
-      >
-        <p className="card-number">
-          •••• •••• •••• 4582
-        </p>
-        <span className="card-type">
-          VISA GOLD
-        </span>
+      <div className="card-bottom" aria-hidden="true">
+        <p className="card-number">•••• •••• •••• 4582</p>
+        <span className="card-type">VISA GOLD</span>
       </div>
     </section>
   );

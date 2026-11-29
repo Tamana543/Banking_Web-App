@@ -19,16 +19,30 @@ const recordAudit = async (entry, session = null) => {
 };
 const LOAN_STATUSES = ["pending", "approved", "rejected"];
 const TRANSACTION_TYPES = ["deposit", "withdrawal", "transfer", "loan"];
-const TRANSACTION_STATUSES = ["pending", "completed", "failed", "approved", "rejected"];
+const TRANSACTION_STATUSES = [
+  "pending",
+  "completed",
+  "failed",
+  "approved",
+  "rejected",
+];
 const ALLOWED_RANGES = [7, 30, 90];
-const AUDIT_ACTIONS = [ "loan_approved", "loan_rejected", "user_suspended", "user_reactivated", "user_unlocked",];
+const AUDIT_ACTIONS = [
+  "loan_approved",
+  "loan_rejected",
+  "user_suspended",
+  "user_reactivated",
+  "user_unlocked",
+];
 export const getAllUsers = async (req, res) => {
   try {
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 100);
     const [users, total] = await Promise.all([
       User.find()
-        .select("firstName lastName email role balance currency avatar isVerified createdAt lastLogin isSuspended isLocked lockUntil pinLockedUntil")
+        .select(
+          "firstName lastName email role balance currency avatar isVerified createdAt lastLogin isSuspended isLocked lockUntil pinLockedUntil",
+        )
         .sort({ createdAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit),
@@ -51,8 +65,8 @@ export const getAllUsers = async (req, res) => {
 };
 export const getAllLoans = async (req, res) => {
   try {
-      const filter = { type: "loan" };
-      const status = req.query.status;
+    const filter = { type: "loan" };
+    const status = req.query.status;
     if (status !== undefined) {
       if (status === "outstanding") {
         filter.status = "approved";
@@ -102,7 +116,7 @@ export const approveLoan = async (req, res) => {
         reviewedBy: req.user._id,
         reviewedAt: new Date(),
       },
-      { returnDocument: "after", session }
+      { returnDocument: "after", session },
     );
     if (!loan) {
       await session.abortTransaction();
@@ -114,7 +128,7 @@ export const approveLoan = async (req, res) => {
     const borrower = await User.findByIdAndUpdate(
       loan.user,
       { $inc: { balance: loan.amount } },
-      { session }
+      { session },
     );
     if (!borrower) {
       await session.abortTransaction();
@@ -130,7 +144,7 @@ export const approveLoan = async (req, res) => {
         targetUser: loan.user,
         details: `Approved loan of $${loan.amount} for ${borrower.email}`,
       },
-      session
+      session,
     );
     await session.commitTransaction();
     res.status(200).json({
@@ -165,11 +179,11 @@ export const rejectLoan = async (req, res) => {
       },
       {
         status: "rejected",
-        isActiveLoan : false,
+        isActiveLoan: false,
         reviewedBy: req.user._id,
         reviewedAt: new Date(),
       },
-      { returnDocument: "after" }
+      { returnDocument: "after" },
     );
     if (!loan) {
       return res.status(404).json({
@@ -254,12 +268,13 @@ export const suspendUser = async (req, res) => {
         },
         $inc: { sessionVersion: 1 },
       },
-      { returnDocument: "after" }
+      { returnDocument: "after" },
     );
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: "Active user account not found. Admin accounts cannot be suspended.",
+        message:
+          "Active user account not found. Admin accounts cannot be suspended.",
       });
     }
     await recordAudit({
@@ -291,7 +306,7 @@ export const reactivateUser = async (req, res) => {
           suspendedBy: null,
         },
       },
-      { returnDocument: "after" }
+      { returnDocument: "after" },
     );
     if (!user) {
       return res.status(404).json({
@@ -330,7 +345,7 @@ export const unlockUser = async (req, res) => {
           pinLockedUntil: null,
         },
       },
-      { returnDocument: "after" }
+      { returnDocument: "after" },
     );
     if (!user) {
       return res.status(404).json({
@@ -350,7 +365,7 @@ export const unlockUser = async (req, res) => {
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
-export const getUserDetails = async (req,res)=>{
+export const getUserDetails = async (req, res) => {
   try {
     if (!isValidObjectId(req.params.id)) {
       return res.status(400).json({
@@ -362,7 +377,7 @@ export const getUserDetails = async (req,res)=>{
     const [user, totals, recentTransactions, loans, savingsGoals] =
       await Promise.all([
         User.findById(userId).select(
-          "firstName lastName email role balance currency isVerified createdAt lastLogin isSuspended suspendedAt isLocked lockUntil pinLockedUntil"
+          "firstName lastName email role balance currency isVerified createdAt lastLogin isSuspended suspendedAt isLocked lockUntil pinLockedUntil",
         ),
         Transaction.aggregate([
           {
@@ -378,9 +393,8 @@ export const getUserDetails = async (req,res)=>{
               total: { $sum: "$amount" },
             },
           },
-        ]), Transaction.find({ user: userId })
-          .sort({ createdAt: -1 })
-          .limit(10),
+        ]),
+        Transaction.find({ user: userId }).sort({ createdAt: -1 }).limit(10),
         Transaction.find({ user: userId, type: "loan" })
           .populate("reviewedBy", "firstName lastName")
           .sort({ createdAt: -1 })
@@ -389,7 +403,7 @@ export const getUserDetails = async (req,res)=>{
           .select("name targetAmount currentAmount status")
           .sort({ createdAt: -1 }),
       ]);
-       if (!user) {
+    if (!user) {
       return res.status(404).json({
         success: false,
         message: "User not found.",
@@ -418,23 +432,36 @@ export const getUserDetails = async (req,res)=>{
     console.error("Admin get user details error:", error);
     res.status(500).json({ success: false, message: "Server error." });
   }
-}
+};
 export const getPlatformStats = async (req, res) => {
   try {
-     const now = new Date();
+    const now = new Date();
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startOfToday = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+    );
     const customers = { role: { $ne: "admin" } };
-    const [ totalUsers, suspendedUsers, lockedUsers, newUsersThisMonth, balanceAgg, totalTransactions, transactionsToday, monthAgg, pendingLoanAgg, approvedLoanAgg,outstandingLoanAgg ] = await Promise.all([
+    const [
+      totalUsers,
+      suspendedUsers,
+      lockedUsers,
+      newUsersThisMonth,
+      balanceAgg,
+      totalTransactions,
+      transactionsToday,
+      monthAgg,
+      pendingLoanAgg,
+      approvedLoanAgg,
+      outstandingLoanAgg,
+    ] = await Promise.all([
       User.countDocuments(customers),
       User.countDocuments({ ...customers, isSuspended: true }),
       User.countDocuments({
         ...customers,
         isSuspended: false,
-        $or: [
-          { lockUntil: { $gt: now } },
-          { pinLockedUntil: { $gt: now } },
-        ],
+        $or: [{ lockUntil: { $gt: now } }, { pinLockedUntil: { $gt: now } }],
       }),
       User.countDocuments({ ...customers, createdAt: { $gte: startOfMonth } }),
       User.aggregate([
@@ -460,13 +487,17 @@ export const getPlatformStats = async (req, res) => {
       ]),
       Transaction.aggregate([
         { $match: { type: "loan", status: "pending" } },
-        { $group: { _id: null, count: { $sum: 1 }, total: { $sum: "$amount" } } },
+        {
+          $group: { _id: null, count: { $sum: 1 }, total: { $sum: "$amount" } },
+        },
       ]),
       Transaction.aggregate([
         { $match: { type: "loan", status: "approved" } },
-        { $group: { _id: null, count: { $sum: 1 }, total: { $sum: "$amount" } } },
+        {
+          $group: { _id: null, count: { $sum: 1 }, total: { $sum: "$amount" } },
+        },
       ]),
-            Transaction.aggregate([
+      Transaction.aggregate([
         { $match: { type: "loan", status: "approved", repaidAt: null } },
         {
           $group: {
@@ -525,7 +556,7 @@ export const getPlatformStats = async (req, res) => {
     console.error("Admin platform stats error:", error);
     res.status(500).json({ success: false, message: "Server error." });
   }
-}
+};
 export const getPlatformAnalytics = async (req, res) => {
   try {
     const days = Number(req.query.days ?? 30);
@@ -567,7 +598,7 @@ export const getPlatformAnalytics = async (req, res) => {
       });
     }
     const indexByDate = Object.fromEntries(
-      series.map((row, i) => [row.date, i])
+      series.map((row, i) => [row.date, i]),
     );
     // loose lower bound, one day earlier than needed, so it is safe for every time zone
     const since = new Date(`${series[0].date}T00:00:00Z`);
@@ -695,11 +726,23 @@ export const getContactMessages = async (req, res) => {
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 100);
     const [messages, total, unread] = await Promise.all([
-      ContactMessage.find() .sort({ createdAt: -1 }) .skip((page - 1) * limit) .limit(limit),
+      ContactMessage.find()
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit),
       ContactMessage.countDocuments(),
       ContactMessage.countDocuments({ isRead: false }),
     ]);
-    res.status(200).json({ success: true, messages, total, unread, page, pages: Math.ceil(total / limit), });
+    res
+      .status(200)
+      .json({
+        success: true,
+        messages,
+        total,
+        unread,
+        page,
+        pages: Math.ceil(total / limit),
+      });
   } catch (error) {
     console.error("Admin get messages error:", error);
     res.status(500).json({ success: false, message: "Server error." });
@@ -716,7 +759,7 @@ export const markMessageRead = async (req, res) => {
     const message = await ContactMessage.findByIdAndUpdate(
       req.params.id,
       { isRead: true },
-      { returnDocument: "after" }
+      { returnDocument: "after" },
     );
     if (!message) {
       return res.status(404).json({
@@ -734,8 +777,22 @@ export const getSubscribers = async (req, res) => {
   try {
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 100);
-    const [subscribers, total] = await Promise.all([ Subscriber.find() .sort({ createdAt: -1 }) .skip((page - 1) * limit) .limit(limit), Subscriber.countDocuments(), ])
-    res.status(200).json({ success: true, subscribers, total, page, pages: Math.ceil(total / limit), });
+    const [subscribers, total] = await Promise.all([
+      Subscriber.find()
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit),
+      Subscriber.countDocuments(),
+    ]);
+    res
+      .status(200)
+      .json({
+        success: true,
+        subscribers,
+        total,
+        page,
+        pages: Math.ceil(total / limit),
+      });
   } catch (error) {
     console.error("Admin get subscribers error:", error);
     res.status(500).json({ success: false, message: "Server error." });

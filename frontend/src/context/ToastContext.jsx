@@ -7,11 +7,7 @@ export function ToastProvider({ children }) {
     type: "success",
     visible: false,
   });
-  const showToast = (
-    message,
-    type = "success",
-    duration = 2500
-  ) => {
+  const showToast = (message, type = "success", duration = 2500) => {
     setToast({
       message,
       type,

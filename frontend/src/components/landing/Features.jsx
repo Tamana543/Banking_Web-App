@@ -34,30 +34,30 @@ function Features() {
         "Manage your profile, security settings, PIN, password, and financial activity in one place.",
     },
   ];
- useEffect(() => {
+  useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
     const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     if (prefersReducedMotion) {
-        section.classList.add("features-visible");
-        return;
+      section.classList.add("features-visible");
+      return;
     }
     const observer = new IntersectionObserver(
-        ([entry]) => {
-            if (entry.isIntersecting) {
-                section.classList.add("features-visible");
-                observer.unobserve(section);
-            }
-        },
-        {
-            threshold: 0.15,
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add("features-visible");
+          observer.unobserve(section);
         }
+      },
+      {
+        threshold: 0.15,
+      },
     );
     observer.observe(section);
     return () => {
-        observer.disconnect();
+      observer.disconnect();
     };
   }, []);
   return (
@@ -65,7 +65,7 @@ function Features() {
       ref={sectionRef}
       className="features-section"
       id="features"
-      aria-labelledby="features-heading"// connect the section with its header (for screen readers :))
+      aria-labelledby="features-heading" // connect the section with its header (for screen readers :))
     >
       <div className="features-heading">
         <span className="features-label" aria-hidden="true">
@@ -77,27 +77,19 @@ function Features() {
           <span>To Manage Your Money.</span>
         </h2>
         <p>
-          Powerful banking tools designed to make
-          managing your finances simpler, safer,
-          and more transparent.
+          Powerful banking tools designed to make managing your finances
+          simpler, safer, and more transparent.
         </p>
       </div>
       <div className="features-grid">
         {features.map((feature, index) => (
-          <article
-            className="feature-card"
-            key={feature.title}
-          >
+          <article className="feature-card" key={feature.title}>
             <span className="feature-number" aria-hidden="true">
               0{index + 1}
             </span>
             <div className="feature-accent" aria-hidden="true"></div>
-            <h3>
-              {feature.title}
-            </h3>
-            <p>
-              {feature.description}
-            </p>
+            <h3>{feature.title}</h3>
+            <p>{feature.description}</p>
             <span className="feature-arrow" aria-hidden="true">
               →
             </span>

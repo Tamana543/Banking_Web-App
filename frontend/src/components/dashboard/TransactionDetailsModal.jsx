@@ -2,38 +2,43 @@ import { useEffect, useState } from "react";
 import { updateTransactionTags } from "../../api/transactionApi";
 import { useToast } from "../../context/ToastContext";
 import handleApiError from "../../util/handleApiError";
-import "../../styles/components/transaction_details_modal.css"
+import "../../styles/components/transaction_details_modal.css";
 import { generateTransactionId } from "../../util/transactionId";
 const getCategory = (type) => {
-    switch (type) {
-        case "deposit":
-            return {
-                color: "deposit",
-                label: "Deposit",
-            };
-        case "withdrawal":
-            return {
-                color: "withdrawal",
-                label: "Withdrawal",
-            };
-        case "transfer":
-            return {
-                color: "transfer",
-                label: "Transfer",
-            };
-        case "loan":
-            return {
-                color: "loan",
-                label: "Loan",
-            };
-        default:
-            return {
-                color: "default",
-                label: type,
-            };
-    }
+  switch (type) {
+    case "deposit":
+      return {
+        color: "deposit",
+        label: "Deposit",
+      };
+    case "withdrawal":
+      return {
+        color: "withdrawal",
+        label: "Withdrawal",
+      };
+    case "transfer":
+      return {
+        color: "transfer",
+        label: "Transfer",
+      };
+    case "loan":
+      return {
+        color: "loan",
+        label: "Loan",
+      };
+    default:
+      return {
+        color: "default",
+        label: type,
+      };
+  }
 };
-function TransactionDetailsModal({ transaction, isOpen, onClose, onTagsUpdated, }) {
+function TransactionDetailsModal({
+  transaction,
+  isOpen,
+  onClose,
+  onTagsUpdated,
+}) {
   const { showToast } = useToast();
   const [tags, setTags] = useState([]);
   const [tagInput, setTagInput] = useState("");
@@ -72,21 +77,18 @@ function TransactionDetailsModal({ transaction, isOpen, onClose, onTagsUpdated, 
   const removeTag = (tag) => saveTags(tags.filter((t) => t !== tag));
   const category = getCategory(transaction.type);
   return (
-    <div className="modal-overlay" onClick={onClose} >
-      <div className="transaction-modal" onClick={(e) => e.stopPropagation()} >
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="transaction-modal" onClick={(e) => e.stopPropagation()}>
         <h2>Transaction Details</h2>
-       <div className="detail-row">
-            <span>Category</span>
-            <strong className={`category-text ${category.color}`}>
-                {category.label}
-            </strong>
+        <div className="detail-row">
+          <span>Category</span>
+          <strong className={`category-text ${category.color}`}>
+            {category.label}
+          </strong>
         </div>
         <div className="detail-row">
           <span>Amount</span>
-          <strong>
-            $
-            {Number(transaction.amount).toLocaleString()}
-          </strong>
+          <strong>${Number(transaction.amount).toLocaleString()}</strong>
         </div>
         <div className="detail-row">
           <span>Status</span>
@@ -96,26 +98,23 @@ function TransactionDetailsModal({ transaction, isOpen, onClose, onTagsUpdated, 
         </div>
         <div className="detail-row">
           <span>Description</span>
-          <strong>
-            {transaction.description}
-          </strong>
+          <strong>{transaction.description}</strong>
         </div>
         <div className="detail-row">
           <span>Date</span>
-          <strong>
-            {new Date(
-              transaction.createdAt
-            ).toLocaleString()}
-          </strong>
+          <strong>{new Date(transaction.createdAt).toLocaleString()}</strong>
         </div>
         <div className="detail-row">
-               <span>Transaction ID</span>
-               <strong className="transaction-id">
-                    {generateTransactionId(transaction._id)}
-               </strong>
-          </div>
-        <button className="transaction-close-btn" onClick={onClose} > Close </button>
-                    <div className="detail-row detail-tags">
+          <span>Transaction ID</span>
+          <strong className="transaction-id">
+            {generateTransactionId(transaction._id)}
+          </strong>
+        </div>
+        <button className="transaction-close-btn" onClick={onClose}>
+          {" "}
+          Close{" "}
+        </button>
+        <div className="detail-row detail-tags">
           <span>Tags</span>
           <div className="tag-editor">
             <div className="tag-list">
@@ -125,13 +124,44 @@ function TransactionDetailsModal({ transaction, isOpen, onClose, onTagsUpdated, 
               {tags.map((tag) => (
                 <span key={tag} className="tag-chip">
                   {tag}
-                  <button type="button" className="tag-remove" aria-label={`Remove tag ${tag}`} disabled={savingTags} onClick={() => removeTag(tag)} > × </button>
+                  <button
+                    type="button"
+                    className="tag-remove"
+                    aria-label={`Remove tag ${tag}`}
+                    disabled={savingTags}
+                    onClick={() => removeTag(tag)}
+                  >
+                    {" "}
+                    ×{" "}
+                  </button>
                 </span>
               ))}
             </div>
             <div className="tag-input-row">
-              <input type="text" value={tagInput} maxLength={20} placeholder="Add a tag, e.g. groceries" aria-label="New tag" disabled={savingTags} onChange={(e) => setTagInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addTag(); } }} />
-              <button type="button" className="tag-add" onClick={addTag} disabled={savingTags || !tagInput.trim()} > Add </button>
+              <input
+                type="text"
+                value={tagInput}
+                maxLength={20}
+                placeholder="Add a tag, e.g. groceries"
+                aria-label="New tag"
+                disabled={savingTags}
+                onChange={(e) => setTagInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addTag();
+                  }
+                }}
+              />
+              <button
+                type="button"
+                className="tag-add"
+                onClick={addTag}
+                disabled={savingTags || !tagInput.trim()}
+              >
+                {" "}
+                Add{" "}
+              </button>
             </div>
           </div>
         </div>

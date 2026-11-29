@@ -14,33 +14,22 @@ import { isPositiveNumber } from "../util/validation";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
-import {
-  depositMoney,
-  withdrawMoney,
-} from "../api/transactionApi";
+import { depositMoney, withdrawMoney } from "../api/transactionApi";
 import { getCurrentUser } from "../api/authApi";
 function Dashboard() {
   const { setUser } = useAuth();
-  const [showDepositModal, setShowDepositModal] =
-    useState(false);
-  const [depositAmount, setDepositAmount] =
-    useState("");
-  const [showWithdrawModal, setShowWithdrawModal] =
-    useState(false);
-  const [withdrawAmount, setWithdrawAmount] =
-    useState("");
-  const [withdrawPin, setWithdrawPin] =
-    useState("");
+  const [showDepositModal, setShowDepositModal] = useState(false);
+  const [depositAmount, setDepositAmount] = useState("");
+  const [showWithdrawModal, setShowWithdrawModal] = useState(false);
+  const [withdrawAmount, setWithdrawAmount] = useState("");
+  const [withdrawPin, setWithdrawPin] = useState("");
   const { showToast } = useToast();
   const {
     transactions,
     loading: pageLoading,
     loadTransactions,
   } = useTransactions();
-  const {
-    loading,
-    execute,
-  } = useApiAction();
+  const { loading, execute } = useApiAction();
   const refreshDashboard = async () => {
     const userData = await getCurrentUser();
     setUser(userData.user);
@@ -49,19 +38,13 @@ function Dashboard() {
   // Deposit
   const handleDeposit = async () => {
     if (!isPositiveNumber(depositAmount)) {
-      showToast(
-        "Enter a valid amount.",
-        "error"
-      );
+      showToast("Enter a valid amount.", "error");
       return;
     }
-    
-        const data = await execute(
-      () =>
-        depositMoney(
-          Number(depositAmount)
-        ),
-      "Deposit completed successfully."
+
+    const data = await execute(
+      () => depositMoney(Number(depositAmount)),
+      "Deposit completed successfully.",
     );
     if (!data) return;
     await refreshDashboard();
@@ -71,26 +54,16 @@ function Dashboard() {
   // Withdraw
   const handleWithdraw = async () => {
     if (!isPositiveNumber(withdrawAmount)) {
-      showToast(
-        "Enter a valid amount.",
-        "error"
-      );
+      showToast("Enter a valid amount.", "error");
       return;
     }
     if (!/^\d{4}$/.test(withdrawPin)) {
-      showToast(
-        "PIN must contain exactly 4 digits.",
-        "error"
-      );
+      showToast("PIN must contain exactly 4 digits.", "error");
       return;
     }
-       const data = await execute(
-      () =>
-        withdrawMoney(
-          Number(withdrawAmount),
-          withdrawPin
-        ),
-      "Withdrawal completed successfully."
+    const data = await execute(
+      () => withdrawMoney(Number(withdrawAmount), withdrawPin),
+      "Withdrawal completed successfully.",
     );
     if (!data) return;
     await refreshDashboard();
@@ -109,26 +82,17 @@ function Dashboard() {
       <DashboardHeader />
       <div className="dashboard-grid">
         <div className="balance-section">
-          <BalanceCard
-            loading={pageLoading}
-          />
+          <BalanceCard loading={pageLoading} />
         </div>
         <div className="stats-section">
-          <StatsCards
-            transactions={transactions}
-            loading={loading}
-          />
+          <StatsCards transactions={transactions} loading={loading} />
         </div>
         <div className="overview-section">
-          <FinancialOverview
-            transactions={transactions}
-          />
+          <FinancialOverview transactions={transactions} />
         </div>
         <div className="actions-section">
           <QuickActions
-            onDeposit={() =>
-              setShowDepositModal(true)
-            }
+            onDeposit={() => setShowDepositModal(true)}
             onWithdraw={() => {
               setWithdrawPin("");
               setShowWithdrawModal(true);
@@ -161,9 +125,7 @@ function Dashboard() {
           step="0.01"
           placeholder="Enter amount"
           value={depositAmount}
-          onChange={(e) =>
-            setDepositAmount(e.target.value)
-          }
+          onChange={(e) => setDepositAmount(e.target.value)}
         />
       </ActionModal>
       {/* Withdraw */}
@@ -177,22 +139,38 @@ function Dashboard() {
       >
         <p>
           <strong>Amount</strong>
-          <br />
-          ${" "}
-          {Number(
-            withdrawAmount
-          ).toLocaleString()}
+          <br />$ {Number(withdrawAmount).toLocaleString()}
         </p>
         <br />
         <label htmlFor="withdraw-amount">
           <strong>Withdrawal Amount</strong>
         </label>
-        <input id="withdraw-amount" type="number" min="1" step="0.01" placeholder="Enter amount" value={withdrawAmount} onChange={(e) => setWithdrawAmount(e.target.value) } />
+        <input
+          id="withdraw-amount"
+          type="number"
+          min="1"
+          step="0.01"
+          placeholder="Enter amount"
+          value={withdrawAmount}
+          onChange={(e) => setWithdrawAmount(e.target.value)}
+        />
         <br />
         <label htmlFor="withdraw-pin">
           <strong>Transaction PIN</strong>
         </label>
-        <input id="withdraw-pin" type="password" inputMode="numeric" autoComplete="off" maxLength={4} placeholder="Enter 4-digit PIN" value={withdrawPin} onChange={(e) => { const value = e.target.value.replace(/\D/g, "").slice(0, 4);setWithdrawPin(value); }} />
+        <input
+          id="withdraw-pin"
+          type="password"
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={4}
+          placeholder="Enter 4-digit PIN"
+          value={withdrawPin}
+          onChange={(e) => {
+            const value = e.target.value.replace(/\D/g, "").slice(0, 4);
+            setWithdrawPin(value);
+          }}
+        />
       </ActionModal>
     </DashboardLayout>
   );

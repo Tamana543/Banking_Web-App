@@ -11,7 +11,7 @@ function InsightsPanel({ transactions, savingsGoals }) {
         savingsGoals,
         balance: Number(user?.balance || 0),
       }),
-    [transactions, savingsGoals, user?.balance]
+    [transactions, savingsGoals, user?.balance],
   );
   return (
     <section
@@ -38,7 +38,8 @@ function InsightsPanel({ transactions, savingsGoals }) {
         ))}
       </ul>
       <small className="insight-note">
-        Based on your own activity this month. These are simple rules, not financial advice.
+        Based on your own activity this month. These are simple rules, not
+        financial advice.
       </small>
     </section>
   );

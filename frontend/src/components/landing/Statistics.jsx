@@ -6,14 +6,12 @@ function Statistics() {
     {
       value: "10K+",
       label: "Active Users",
-      description:
-        "People managing their finances with Bankist Pro.",
+      description: "People managing their finances with Bankist Pro.",
     },
     {
       value: "250K+",
       label: "Transactions",
-      description:
-        "Transfers and banking activities processed securely.",
+      description: "Transfers and banking activities processed securely.",
     },
     {
       value: "99.9%",
@@ -24,29 +22,28 @@ function Statistics() {
     {
       value: "24/7",
       label: "Access",
-      description:
-        "Your financial tools are available whenever you need them.",
+      description: "Your financial tools are available whenever you need them.",
     },
   ];
- useEffect(() => {
-  const section = sectionRef.current;
-  if (!section) return;
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        section.classList.add("statistics-visible");
-        observer.disconnect();
-      }
-    },
-    {
-      threshold: 0.05,
-    }
-  );
-  observer.observe(section);
-  return () => {
-    observer.disconnect();
-  };
-}, []);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add("statistics-visible");
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.05,
+      },
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
   return (
     <section
       ref={sectionRef}
@@ -55,28 +52,20 @@ function Statistics() {
       aria-labelledby="statistics-heading"
     >
       <div className="statistics-heading">
-        <span className="statistics-label">
-          BANKIST PRO IN NUMBERS
-        </span>
+        <span className="statistics-label">BANKIST PRO IN NUMBERS</span>
         <h2 id="statistics-heading">
           Banking built around
           <span> trust and simplicity.</span>
         </h2>
         <p>
-          Everything you need to manage your money,
-          backed by a platform designed for security,
-          accessibility, and control.
+          Everything you need to manage your money, backed by a platform
+          designed for security, accessibility, and control.
         </p>
       </div>
       <div className="statistics-grid">
         {statistics.map((stat, index) => (
-          <div
-            className="stat-card_statistic"
-            key={index}
-          >
-            <span className="stat-number">
-              {stat.value}
-            </span>
+          <div className="stat-card_statistic" key={index}>
+            <span className="stat-number">{stat.value}</span>
             <h3>{stat.label}</h3>
             <p>{stat.description}</p>
           </div>

@@ -25,14 +25,20 @@ const publicUser = (user) => ({
   passwordUpdatedAt: user.passwordUpdatedAt,
   pinUpdatedAt: user.pinUpdatedAt,
 });
-const normalizeEmail = (email) =>
-  email.trim().toLowerCase();
-const isValidEmail = (email) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+const normalizeEmail = (email) => email.trim().toLowerCase();
+const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 export const registerUser = async (req, res) => {
   try {
-    const { firstName, lastName, email, password, confirmPassword, pin, } = req.body;
-    if ( typeof firstName !== "string" || !firstName.trim() || typeof lastName !== "string" || !lastName.trim() || typeof email !== "string" || !isValidEmail(email) ) {
+    const { firstName, lastName, email, password, confirmPassword, pin } =
+      req.body;
+    if (
+      typeof firstName !== "string" ||
+      !firstName.trim() ||
+      typeof lastName !== "string" ||
+      !lastName.trim() ||
+      typeof email !== "string" ||
+      !isValidEmail(email)
+    ) {
       return res.status(400).json({
         message: "Please provide valid registration details.",
       });
@@ -48,10 +54,7 @@ export const registerUser = async (req, res) => {
         message: "Passwords do not match.",
       });
     }
-    if (
-      typeof pin !== "string" ||
-      !/^\d{4}$/.test(pin)
-    ) {
+    if (typeof pin !== "string" || !/^\d{4}$/.test(pin)) {
       return res.status(400).json({
         message: "PIN must contain exactly 4 digits.",
       });
@@ -62,18 +65,11 @@ export const registerUser = async (req, res) => {
     });
     if (existingUser) {
       return res.status(400).json({
-        message:
-          "An account with this email already exists.",
+        message: "An account with this email already exists.",
       });
     }
-    const hashedPassword = await bcrypt.hash(
-      password,
-      10
-    );
-    const hashedPin = await bcrypt.hash(
-      pin,
-      12
-    );
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPin = await bcrypt.hash(pin, 12);
     const user = await User.create({
       firstName: firstName.trim(),
       lastName: lastName.trim(),
@@ -90,9 +86,8 @@ export const registerUser = async (req, res) => {
   } catch (error) {
     if (error.code === 11000) {
       return res.status(409).json({
-      message:
-        "An account with this email already exists.",
-    });
+        message: "An account with this email already exists.",
+      });
     }
     console.error("Registration error:", error);
     return res.status(500).json({
@@ -103,7 +98,12 @@ export const registerUser = async (req, res) => {
 export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
-    if ( typeof email !== "string" || !email.trim() || typeof password !== "string" || !password ) {
+    if (
+      typeof email !== "string" ||
+      !email.trim() ||
+      typeof password !== "string" ||
+      !password
+    ) {
       return res.status(400).json({
         message: "Email and password are required.",
       });
@@ -118,13 +118,12 @@ export const loginUser = async (req, res) => {
       });
     }
     const now = new Date();
-    if ( user.isLocked && user.lockUntil && user.lockUntil > now ) {
+    if (user.isLocked && user.lockUntil && user.lockUntil > now) {
       return res.status(403).json({
-        message:
-          "Your account is temporarily locked. Please try again later.",
+        message: "Your account is temporarily locked. Please try again later.",
       });
     }
-    if ( user.isLocked && user.lockUntil && user.lockUntil <= now ) {
+    if (user.isLocked && user.lockUntil && user.lockUntil <= now) {
       user.isLocked = false;
       user.lockUntil = null;
       user.failedLoginAttempts = 0;
@@ -135,23 +134,17 @@ export const loginUser = async (req, res) => {
       user.failedLoginAttempts = 0;
       await user.save();
     }
-    const isMatch = await bcrypt.compare(
-      password,
-      user.password
-    );
+    const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       user.failedLoginAttempts += 1;
-      if ( user.failedLoginAttempts >= MAX_LOGIN_ATTEMPTS ) {
+      if (user.failedLoginAttempts >= MAX_LOGIN_ATTEMPTS) {
         user.isLocked = true;
-        user.lockUntil = new Date(
-          Date.now() + LOGIN_LOCK_DURATION
-        );
+        user.lockUntil = new Date(Date.now() + LOGIN_LOCK_DURATION);
       }
       await user.save();
       if (user.isLocked) {
         return res.status(403).json({
-          message:
-            "Too many failed login attempts. Please try again later.",
+          message: "Too many failed login attempts. Please try again later.",
         });
       }
       return res.status(401).json({
@@ -196,23 +189,19 @@ export const getCurrentUser = async (req, res) => {
   } catch (error) {
     console.error("Get current user error:", error);
     return res.status(500).json({
-      message:
-        "Unable to retrieve user information.",
+      message: "Unable to retrieve user information.",
     });
   }
 };
 export const logoutUser = async (req, res) => {
   try {
-    const user = await User.findById(
-      req.user._id
-    ).select("+sessionVersion");
+    const user = await User.findById(req.user._id).select("+sessionVersion");
     if (!user) {
       return res.status(404).json({
         message: "User not found.",
       });
     }
-    user.sessionVersion =
-      (user.sessionVersion ?? 0) + 1;
+    user.sessionVersion = (user.sessionVersion ?? 0) + 1;
     await user.save();
     return res.status(200).json({
       message: "Logged out successfully.",
@@ -260,10 +249,7 @@ export const updateProfile = async (req, res) => {
       });
     }
     if (email !== undefined) {
-      if (
-        typeof email !== "string" ||
-        !isValidEmail(email)
-      ) {
+      if (typeof email !== "string" || !isValidEmail(email)) {
         return res.status(400).json({
           message: "Please enter a valid email.",
         });
@@ -276,18 +262,14 @@ export const updateProfile = async (req, res) => {
         });
         if (existingUser) {
           return res.status(400).json({
-            message:
-              "An account with this email already exists.",
+            message: "An account with this email already exists.",
           });
         }
         user.email = normalizedEmail;
       }
     }
     if (firstName !== undefined) {
-      if (
-        typeof firstName !== "string" ||
-        !firstName.trim()
-      ) {
+      if (typeof firstName !== "string" || !firstName.trim()) {
         return res.status(400).json({
           message: "First name is required.",
         });
@@ -295,10 +277,7 @@ export const updateProfile = async (req, res) => {
       user.firstName = firstName.trim();
     }
     if (lastName !== undefined) {
-      if (
-        typeof lastName !== "string" ||
-        !lastName.trim()
-      ) {
+      if (typeof lastName !== "string" || !lastName.trim()) {
         return res.status(400).json({
           message: "Last name is required.",
         });
@@ -312,10 +291,9 @@ export const updateProfile = async (req, res) => {
     });
   } catch (error) {
     if (error.code === 11000) {
-     return res.status(409).json({
-      message:
-        "An account with this email already exists.",
-    });
+      return res.status(409).json({
+        message: "An account with this email already exists.",
+      });
     }
     console.error("Profile update error:", error);
     return res.status(500).json({
@@ -325,14 +303,18 @@ export const updateProfile = async (req, res) => {
 };
 export const changePassword = async (req, res) => {
   try {
-    const { currentPassword, newPassword, confirmPassword, } = req.body;
-    if ( typeof currentPassword !== "string" || !currentPassword || typeof newPassword !== "string" || typeof confirmPassword !== "string" ) {
+    const { currentPassword, newPassword, confirmPassword } = req.body;
+    if (
+      typeof currentPassword !== "string" ||
+      !currentPassword ||
+      typeof newPassword !== "string" ||
+      typeof confirmPassword !== "string"
+    ) {
       return res.status(400).json({
         message: "All password fields are required.",
       });
     }
-    const passwordError =
-      validatePassword(newPassword);
+    const passwordError = validatePassword(newPassword);
     if (passwordError) {
       return res.status(400).json({
         message: passwordError,
@@ -343,44 +325,32 @@ export const changePassword = async (req, res) => {
         message: "New passwords do not match.",
       });
     }
-    const user = await User.findById(
-      req.user._id
-    ).select("+password +sessionVersion");
+    const user = await User.findById(req.user._id).select(
+      "+password +sessionVersion",
+    );
     if (!user) {
       return res.status(404).json({
         message: "User not found.",
       });
     }
-    const isMatch = await bcrypt.compare(
-      currentPassword,
-      user.password
-    );
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
     if (!isMatch) {
       return res.status(401).json({
         message: "Current password is incorrect.",
       });
     }
-    const isSamePassword = await bcrypt.compare(
-      newPassword,
-      user.password
-    );
+    const isSamePassword = await bcrypt.compare(newPassword, user.password);
     if (isSamePassword) {
       return res.status(400).json({
-        message:
-          "New password must be different from the current password.",
+        message: "New password must be different from the current password.",
       });
     }
-    user.password = await bcrypt.hash(
-      newPassword,
-      10
-    );
+    user.password = await bcrypt.hash(newPassword, 10);
     user.passwordUpdatedAt = new Date();
-    user.sessionVersion =
-      (user.sessionVersion ?? 0) + 1;
+    user.sessionVersion = (user.sessionVersion ?? 0) + 1;
     await user.save();
     return res.status(200).json({
-      message:
-        "Password changed successfully. Please log in again.",
+      message: "Password changed successfully. Please log in again.",
     });
   } catch (error) {
     console.error("Change password error:", error);
@@ -391,26 +361,20 @@ export const changePassword = async (req, res) => {
 };
 export const changePin = async (req, res) => {
   try {
-    const { currentPin, newPin, confirmPin, } = req.body;
-    if ( !currentPin || !newPin || !confirmPin ) {
+    const { currentPin, newPin, confirmPin } = req.body;
+    if (!currentPin || !newPin || !confirmPin) {
       return res.status(400).json({
         message: "All PIN fields are required.",
       });
     }
-    if (
-      !/^\d{4}$/.test(String(currentPin))
-    ) {
+    if (!/^\d{4}$/.test(String(currentPin))) {
       return res.status(400).json({
-        message:
-          "Current PIN must contain exactly 4 digits.",
+        message: "Current PIN must contain exactly 4 digits.",
       });
     }
-    if (
-      !/^\d{4}$/.test(String(newPin))
-    ) {
+    if (!/^\d{4}$/.test(String(newPin))) {
       return res.status(400).json({
-        message:
-          "PIN must contain exactly 4 digits.",
+        message: "PIN must contain exactly 4 digits.",
       });
     }
     if (newPin !== confirmPin) {
@@ -418,18 +382,13 @@ export const changePin = async (req, res) => {
         message: "New PINs do not match.",
       });
     }
-    const user = await User.findById(
-      req.user._id
-    ).select("+pin");
+    const user = await User.findById(req.user._id).select("+pin");
     if (!user) {
       return res.status(404).json({
         message: "User not found.",
       });
     }
-    const hashedPin = await bcrypt.hash(
-      String(newPin),
-      12
-    );
+    const hashedPin = await bcrypt.hash(String(newPin), 12);
     user.pin = hashedPin;
     user.pinUpdatedAt = new Date();
     user.failedPinAttempts = 0;
@@ -445,7 +404,7 @@ export const changePin = async (req, res) => {
     });
   }
 };
-export const updateDisplayCurrency = async (req, res) =>{
+export const updateDisplayCurrency = async (req, res) => {
   try {
     const { currency } = req.body;
     if (!isSupportedCurrency(currency)) {
@@ -456,7 +415,7 @@ export const updateDisplayCurrency = async (req, res) =>{
     const user = await User.findByIdAndUpdate(
       req.user._id,
       { displayCurrency: currency },
-      { returnDocument: "after" }
+      { returnDocument: "after" },
     );
     return res.status(200).json({
       message: "Display currency updated.",
@@ -470,7 +429,7 @@ export const updateDisplayCurrency = async (req, res) =>{
   }
 };
 export const deleteAccount = async (req, res) => {
-   const session = await mongoose.startSession();
+  const session = await mongoose.startSession();
   try {
     if (req.user.role === "admin") {
       return res.status(403).json({
@@ -496,7 +455,7 @@ export const deleteAccount = async (req, res) => {
       });
     }
     session.startTransaction();
-     const fresh = await User.findById(user._id).session(session);
+    const fresh = await User.findById(user._id).session(session);
     if (Math.round(fresh.balance * 100) > 0) {
       await session.abortTransaction();
       return res.status(400).json({
@@ -506,10 +465,7 @@ export const deleteAccount = async (req, res) => {
     const openLoan = await Transaction.findOne({
       user: user._id,
       type: "loan",
-      $or: [
-        { status: "pending" },
-        { status: "approved", repaidAt: null },
-      ],
+      $or: [{ status: "pending" }, { status: "approved", repaidAt: null }],
     }).session(session);
     if (openLoan) {
       await session.abortTransaction();
@@ -525,12 +481,12 @@ export const deleteAccount = async (req, res) => {
     await Transaction.updateMany(
       { description: `Transfer sent to ${email}` },
       { $set: { description: "Transfer sent to a deleted account" } },
-      { session }
+      { session },
     );
     await Transaction.updateMany(
       { description: `Transfer received from ${email}` },
       { $set: { description: "Transfer received from a deleted account" } },
-      { session }
+      { session },
     );
     await Subscriber.deleteMany({ email }, { session });
     await User.deleteOne({ _id: userId }, { session });
@@ -538,7 +494,7 @@ export const deleteAccount = async (req, res) => {
     return res.status(200).json({
       message: "Your account has been deleted.",
     });
-  }catch (error) {
+  } catch (error) {
     if (session.inTransaction()) {
       await session.abortTransaction();
     }
@@ -549,4 +505,4 @@ export const deleteAccount = async (req, res) => {
   } finally {
     session.endSession();
   }
-}
+};

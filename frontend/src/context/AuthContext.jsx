@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { logoutUser, getCurrentUser } from "../api/authApi";
 const AuthContext = createContext();
 const getTokenExpiration = (jwtToken) => {
@@ -111,11 +111,15 @@ export function AuthProvider({ children }) {
     clearAuth();
     try {
       await request;
-    } catch {
-    }
+    } catch {}
   };
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, setUser, authLoading, }} > {children} </AuthContext.Provider>
+    <AuthContext.Provider
+      value={{ user, token, login, logout, setUser, authLoading }}
+    >
+      {" "}
+      {children}{" "}
+    </AuthContext.Provider>
   );
 }
 export const useAuth = () => useContext(AuthContext);
