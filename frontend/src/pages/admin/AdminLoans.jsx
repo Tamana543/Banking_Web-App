@@ -33,10 +33,11 @@ function AdminLoans() {
   const handleDecision = async () => {
     const { loan, action } = selected;
     await execute(
-      () => (action === "approve" ? approveLoan(loan._id) : rejectLoan(loan._id)),
+      () =>
+        action === "approve" ? approveLoan(loan._id) : rejectLoan(loan._id),
       action === "approve"
         ? "Loan approved and funds credited."
-        : "Loan request rejected."
+        : "Loan request rejected.",
     );
     setSelected(null);
     await loadLoans();
@@ -44,7 +45,10 @@ function AdminLoans() {
   return (
     <DashboardLayout>
       <DashboardHeader />
-      <section className="recent-transactions" aria-labelledby="admin-loans-title">
+      <section
+        className="recent-transactions"
+        aria-labelledby="admin-loans-title"
+      >
         <h3 id="admin-loans-title">Loan Requests ({loans.length})</h3>
         <div className="transaction-filter">
           <select
@@ -72,7 +76,9 @@ function AdminLoans() {
               <div key={loan._id} className="transaction-item">
                 <div className="transaction-main">
                   <div className="transaction-category">
-                    <h4>{loan.user?.firstName} {loan.user?.lastName}</h4>
+                    <h4>
+                      {loan.user?.firstName} {loan.user?.lastName}
+                    </h4>
                   </div>
                   <span>{loan.user?.email}</span>
                   <span>{loan.description}</span>
@@ -81,12 +87,14 @@ function AdminLoans() {
                   </small>
                   {loan.reviewedBy && (
                     <small className="transaction-reference">
-                      Reviewed by {loan.reviewedBy.firstName} {loan.reviewedBy.lastName}
+                      Reviewed by {loan.reviewedBy.firstName}{" "}
+                      {loan.reviewedBy.lastName}
                     </small>
                   )}
                   {loan.status === "approved" && (
                     <small className="transaction-reference">
-                      Repaid ${Number(loan.repaidAmount || 0).toLocaleString()} of ${Number(loan.amount).toLocaleString()}
+                      Repaid ${Number(loan.repaidAmount || 0).toLocaleString()}{" "}
+                      of ${Number(loan.amount).toLocaleString()}
                       {loan.repaidAt ? " · fully repaid" : ""}
                     </small>
                   )}
@@ -123,8 +131,14 @@ function AdminLoans() {
       {selected && (
         <ActionModal
           isOpen
-          title={selected.action === "approve" ? "Approve Loan Request" : "Reject Loan Request"}
-          submitText={selected.action === "approve" ? "Approve Loan" : "Reject Loan"}
+          title={
+            selected.action === "approve"
+              ? "Approve Loan Request"
+              : "Reject Loan Request"
+          }
+          submitText={
+            selected.action === "approve" ? "Approve Loan" : "Reject Loan"
+          }
           loading={acting}
           onClose={() => setSelected(null)}
           onSubmit={handleDecision}
@@ -132,13 +146,13 @@ function AdminLoans() {
           <p>
             <strong>Applicant</strong>
             <br />
-            {selected.loan.user?.firstName} {selected.loan.user?.lastName} ({selected.loan.user?.email})
+            {selected.loan.user?.firstName} {selected.loan.user?.lastName} (
+            {selected.loan.user?.email})
           </p>
           <br />
           <p>
             <strong>Amount</strong>
-            <br />
-            ${Number(selected.loan.amount).toLocaleString()}
+            <br />${Number(selected.loan.amount).toLocaleString()}
           </p>
           <br />
           <p>

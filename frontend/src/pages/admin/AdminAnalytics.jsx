@@ -1,7 +1,21 @@
 import { useEffect, useState } from "react";
-import {ResponsiveContainer,BarChart,Bar,LineChart,Line,PieChart,Pie,Cell,XAxis,YAxis,CartesianGrid,Tooltip,Legend,} from "recharts";
-import DashboardLayout from "../../components/dashboard/DashboardLayout"
-import DashboardHeader from "../../components/dashboard/DashboardHeader"
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from "recharts";
+import DashboardLayout from "../../components/dashboard/DashboardLayout";
+import DashboardHeader from "../../components/dashboard/DashboardHeader";
 import { getPlatformAnalytics } from "../../api/adminApi";
 import { useToast } from "../../context/ToastContext";
 import handleApiError from "../../util/handleApiError";
@@ -59,11 +73,11 @@ function AdminAnalytics() {
   const totalNewUsers = series.reduce((sum, row) => sum + row.newUsers, 0);
   const totalMoved = series.reduce(
     (sum, row) => sum + row.deposits + row.withdrawals + row.transfers,
-    0
+    0,
   );
   const totalTransactions = Object.values(typeCounts).reduce(
     (sum, count) => sum + count,
-    0
+    0,
   );
   const typeData = [
     { name: "Deposits", value: typeCounts.deposit },
@@ -115,10 +129,19 @@ function AdminAnalytics() {
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={series}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" tickFormatter={shortDate} minTickGap={20} />
+                <XAxis
+                  dataKey="date"
+                  tickFormatter={shortDate}
+                  minTickGap={20}
+                />
                 <YAxis allowDecimals={false} />
                 <Tooltip />
-                <Bar dataKey="newUsers" name="New users" fill="#d4af37" radius={[8, 8, 0, 0]} />
+                <Bar
+                  dataKey="newUsers"
+                  name="New users"
+                  fill="#d4af37"
+                  radius={[8, 8, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </section>
@@ -127,13 +150,38 @@ function AdminAnalytics() {
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={series}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" tickFormatter={shortDate} minTickGap={20} />
+                <XAxis
+                  dataKey="date"
+                  tickFormatter={shortDate}
+                  minTickGap={20}
+                />
                 <YAxis />
                 <Tooltip formatter={(value) => money(value)} />
                 <Legend />
-                <Line type="monotone" dataKey="deposits" name="Deposits" stroke="#d4af37" strokeWidth={3} dot={false} />
-                <Line type="monotone" dataKey="withdrawals" name="Withdrawals" stroke="#8b1e1e" strokeWidth={3} dot={false} />
-                <Line type="monotone" dataKey="transfers" name="Transfers" stroke="#4f46e5" strokeWidth={3} dot={false} />
+                <Line
+                  type="monotone"
+                  dataKey="deposits"
+                  name="Deposits"
+                  stroke="#d4af37"
+                  strokeWidth={3}
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="withdrawals"
+                  name="Withdrawals"
+                  stroke="#8b1e1e"
+                  strokeWidth={3}
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="transfers"
+                  name="Transfers"
+                  stroke="#4f46e5"
+                  strokeWidth={3}
+                  dot={false}
+                />
               </LineChart>
             </ResponsiveContainer>
           </section>
@@ -144,9 +192,20 @@ function AdminAnalytics() {
             ) : (
               <ResponsiveContainer width="100%" height={320}>
                 <PieChart>
-                  <Pie data={typeData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={100} label>
+                  <Pie
+                    data={typeData}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={100}
+                    label
+                  >
                     {typeData.map((entry, index) => (
-                      <Cell key={entry.name} fill={TYPE_COLORS[index % TYPE_COLORS.length]} />
+                      <Cell
+                        key={entry.name}
+                        fill={TYPE_COLORS[index % TYPE_COLORS.length]}
+                      />
                     ))}
                   </Pie>
                   <Tooltip />
@@ -162,7 +221,15 @@ function AdminAnalytics() {
             ) : (
               <ResponsiveContainer width="100%" height={320}>
                 <PieChart>
-                  <Pie data={loanData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={100} label>
+                  <Pie
+                    data={loanData}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={100}
+                    label
+                  >
                     {loanData.map((entry) => (
                       <Cell key={entry.name} fill={LOAN_COLORS[entry.name]} />
                     ))}

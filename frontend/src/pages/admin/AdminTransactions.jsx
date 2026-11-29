@@ -45,10 +45,13 @@ function AdminTransactions() {
     loadTransactions();
   }, [page, typeFilter, statusFilter]);
   return (
-     <DashboardLayout>
-     <DashboardHeader/>
-     <section className="recent-transactions" aria-labelledby="admin-transactions-title">
-          <h3 id="admin-transactions-title">All Transactions ({total})</h3>
+    <DashboardLayout>
+      <DashboardHeader />
+      <section
+        className="recent-transactions"
+        aria-labelledby="admin-transactions-title"
+      >
+        <h3 id="admin-transactions-title">All Transactions ({total})</h3>
         <div className="transaction-toolbar">
           <div className="transaction-filter">
             <select
@@ -66,7 +69,7 @@ function AdminTransactions() {
               <option value="loan">Loans</option>
             </select>
           </div>
-           <div className="transaction-filter">
+          <div className="transaction-filter">
             <select
               aria-label="Filter by status"
               value={statusFilter}
@@ -84,7 +87,7 @@ function AdminTransactions() {
             </select>
           </div>
         </div>
-              {loading ? (
+        {loading ? (
           <TransactionSkeleton />
         ) : transactions.length === 0 ? (
           <div className="empty-state">
@@ -129,7 +132,9 @@ function AdminTransactions() {
             >
               Previous
             </button>
-            <span>Page {page} of {pages}</span>
+            <span>
+              Page {page} of {pages}
+            </span>
             <button
               type="button"
               className="cancel-btn"
@@ -140,9 +145,8 @@ function AdminTransactions() {
             </button>
           </div>
         )}
-         
-     </section>
-     </DashboardLayout>
-  )
+      </section>
+    </DashboardLayout>
+  );
 }
 export default AdminTransactions;

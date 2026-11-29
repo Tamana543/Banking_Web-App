@@ -4,7 +4,7 @@
   border-radius: 12px;
   font-size: 0.95rem;
   font-weight: 500;
-  animation: fadeIn .25s ease;
+  animation: fadeIn 0.25s ease;
 }
 .alert-message.error {
   background: rgba(255, 70, 70, 0.12);

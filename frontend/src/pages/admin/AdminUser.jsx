@@ -26,7 +26,7 @@ function AdminUsers() {
       const data = await getAllUsers(page);
       setUsers(data.users);
       setTotal(data.total);
-      setPages(data.pages)
+      setPages(data.pages);
     } catch (error) {
       showToast(handleApiError(error), "error");
     } finally {
@@ -36,7 +36,7 @@ function AdminUsers() {
   useEffect(() => {
     loadUsers();
   }, [page]);
- 
+
   const handleAction = async () => {
     const { user, action } = selected;
     const config = ACTIONS[action];
@@ -47,7 +47,10 @@ function AdminUsers() {
   return (
     <DashboardLayout>
       <DashboardHeader />
-      <section className="recent-transactions" aria-labelledby="admin-users-title">
+      <section
+        className="recent-transactions"
+        aria-labelledby="admin-users-title"
+      >
         <h3 id="admin-users-title">All Users ({total})</h3>
         {loading ? (
           <TransactionSkeleton />
@@ -61,17 +64,23 @@ function AdminUsers() {
               <div key={u._id} className="transaction-item">
                 <div className="transaction-main">
                   <div className="transaction-category">
-                    <h4>{u.firstName} {u.lastName}</h4>
+                    <h4>
+                      {u.firstName} {u.lastName}
+                    </h4>
                   </div>
                   <span>{u.email}</span>
                   <small className="transaction-date">
                     Joined {new Date(u.createdAt).toLocaleDateString()}
                   </small>
-                  <small className="transaction-reference">Role: {u.role}</small>
+                  <small className="transaction-reference">
+                    Role: {u.role}
+                  </small>
                 </div>
                 <div className="transaction-right">
                   <strong>${Number(u.balance).toLocaleString()}</strong>
-                  <span className={`transaction-status ${getStatus(u).className}`}>
+                  <span
+                    className={`transaction-status ${getStatus(u).className}`}
+                  >
                     {getStatus(u).label}
                   </span>
                   <div className="admin-loan-actions">
@@ -87,7 +96,9 @@ function AdminUsers() {
                         <button
                           type="button"
                           className="submit-btn"
-                          onClick={() => setSelected({ user: u, action: "reactivate" })}
+                          onClick={() =>
+                            setSelected({ user: u, action: "reactivate" })
+                          }
                         >
                           Reactivate
                         </button>
@@ -97,7 +108,9 @@ function AdminUsers() {
                             <button
                               type="button"
                               className="submit-btn"
-                              onClick={() => setSelected({ user: u, action: "unlock" })}
+                              onClick={() =>
+                                setSelected({ user: u, action: "unlock" })
+                              }
                             >
                               Unlock
                             </button>
@@ -105,7 +118,9 @@ function AdminUsers() {
                           <button
                             type="button"
                             className="cancel-btn"
-                            onClick={() => setSelected({ user: u, action: "suspend" })}
+                            onClick={() =>
+                              setSelected({ user: u, action: "suspend" })
+                            }
                           >
                             Suspend
                           </button>
@@ -117,24 +132,44 @@ function AdminUsers() {
             ))}
           </div>
         )}
-                {pages > 1 && (
+        {pages > 1 && (
           <div className="admin-pagination">
-            <button type="button" className="cancel-btn" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} >
+            <button
+              type="button"
+              className="cancel-btn"
+              disabled={page <= 1}
+              onClick={() => setPage((p) => p - 1)}
+            >
               Previous
             </button>
-            <span>Page {page} of {pages}</span>
-            <button type="button" className="cancel-btn" disabled={page >= pages} onClick={() => setPage((p) => p + 1)} >
+            <span>
+              Page {page} of {pages}
+            </span>
+            <button
+              type="button"
+              className="cancel-btn"
+              disabled={page >= pages}
+              onClick={() => setPage((p) => p + 1)}
+            >
               Next
             </button>
           </div>
         )}
       </section>
-            {selected && (
-        <ActionModal isOpen title={ACTIONS[selected.action].title} submitText={ACTIONS[selected.action].submitText} loading={acting} onClose={() => setSelected(null)} onSubmit={handleAction} >
+      {selected && (
+        <ActionModal
+          isOpen
+          title={ACTIONS[selected.action].title}
+          submitText={ACTIONS[selected.action].submitText}
+          loading={acting}
+          onClose={() => setSelected(null)}
+          onSubmit={handleAction}
+        >
           <p>
             <strong>Account</strong>
             <br />
-            {selected.user.firstName} {selected.user.lastName} ({selected.user.email})
+            {selected.user.firstName} {selected.user.lastName} (
+            {selected.user.email})
           </p>
           <br />
           <p>{ACTIONS[selected.action].warning}</p>

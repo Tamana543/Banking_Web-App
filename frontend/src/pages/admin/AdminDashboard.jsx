@@ -23,7 +23,7 @@ function StatCard({ label, value, hint, children }) {
   );
 }
 function AdminDashboard() {
-     const navigate = useNavigate();
+  const navigate = useNavigate();
   const { showToast } = useToast();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -40,7 +40,7 @@ function AdminDashboard() {
     };
     loadStats();
   }, []);
-   return (
+  return (
     <DashboardLayout>
       <DashboardHeader />
       {loading ? (
@@ -83,8 +83,14 @@ function AdminDashboard() {
           </div>
           <h3 className="admin-section-title">Activity and loans</h3>
           <div className="admin-stats-grid">
-            <StatCard label="Total transactions" value={stats.transactions.total} />
-            <StatCard label="Transactions today" value={stats.transactions.today} />
+            <StatCard
+              label="Total transactions"
+              value={stats.transactions.total}
+            />
+            <StatCard
+              label="Transactions today"
+              value={stats.transactions.today}
+            />
             <StatCard
               label="Pending loans"
               value={stats.loans.pending.count}

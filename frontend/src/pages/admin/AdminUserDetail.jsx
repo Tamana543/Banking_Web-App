@@ -19,17 +19,17 @@ const TYPE_LABELS = {
   loan: "Loan",
 };
 const money = (value) => `$${Number(value || 0).toLocaleString()}`;
-const formatDate = (value) => value ? new Date(value).toLocaleString() : "Never";
-function AdminUserDetail(){
-const { id } = useParams();
+const formatDate = (value) =>
+  value ? new Date(value).toLocaleString() : "Never";
+function AdminUserDetail() {
+  const { id } = useParams();
   const navigate = useNavigate();
   const { showToast } = useToast();
   const { execute, loading: acting } = useApiAction();
   const [details, setDetails] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedAction, setSelectedAction] = useState(null);
- 
-  
+
   const loadDetails = async () => {
     try {
       const data = await getUserDetails(id);
@@ -48,7 +48,7 @@ const { id } = useParams();
   const handleAction = async () => {
     await execute(
       () => ACTIONS[selectedAction].run(id),
-      ACTIONS[selectedAction].success
+      ACTIONS[selectedAction].success,
     );
     setSelectedAction(null);
     await loadDetails();
@@ -80,12 +80,14 @@ const { id } = useParams();
   }
   const { user: u, stats, recentTransactions, loans, savingsGoals } = details;
   const status = getStatus(u);
-  return(
-     <DashboardLayout>
-       <DashboardHeader />
+  return (
+    <DashboardLayout>
+      <DashboardHeader />
       <section className="profile-page admin-detail">
         <div className="profile-card">
-          <h2>{u.firstName} {u.lastName}</h2>
+          <h2>
+            {u.firstName} {u.lastName}
+          </h2>
           <p>{u.email}</p>
           <span className={`transaction-status ${status.className}`}>
             {status.label}
@@ -189,8 +191,10 @@ const { id } = useParams();
                     {loan.description} ({loan.status}
                     {loan.status === "approved"
                       ? `, repaid ${money(loan.repaidAmount)}`
-                      : ""})
-                  </span>                  <strong>{money(loan.amount)}</strong>
+                      : ""}
+                    )
+                  </span>{" "}
+                  <strong>{money(loan.amount)}</strong>
                 </div>
               ))
             )}
@@ -204,7 +208,9 @@ const { id } = useParams();
             ) : (
               savingsGoals.map((goal) => (
                 <div key={goal._id} className="info-row">
-                  <span>{goal.name} ({goal.status})</span>
+                  <span>
+                    {goal.name} ({goal.status})
+                  </span>
                   <strong>
                     {money(goal.currentAmount)} / {money(goal.targetAmount)}
                   </strong>
@@ -249,8 +255,8 @@ const { id } = useParams();
           <br />
           <p>{ACTIONS[selectedAction].warning}</p>
         </ActionModal>
-      )}   
-     </DashboardLayout>
-  )
+      )}
+    </DashboardLayout>
+  );
 }
 export default AdminUserDetail;
