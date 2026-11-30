@@ -198,3 +198,15 @@ Audit log actions: `loan_approved`, `loan_rejected`, `user_suspended`, `user_rea
 ## Rate limits
  
 Limits are counted per client IP address.
+
+ 
+| Endpoint group | Limit |
+|---|---|
+| `POST /api/auth/login` | 10 failed attempts per 15 minutes |
+| `POST /api/auth/register` | 5 per hour |
+| PIN-protected actions, including change PIN and delete account | 20 requests per 15 minutes |
+| `PUT /api/auth/change-password` and `POST /api/auth/delete-account` | 5 failed attempts per 15 minutes |
+| `POST /api/public/contact` | 5 per hour |
+| `POST /api/public/newsletter` | 10 per hour |
+ 
+When a limit is reached, the response is `429` with a `message`.
