@@ -47,3 +47,54 @@ Some endpoints also include `"success": false`.
 | 401 | Missing or invalid token, wrong password or PIN |
 | 403 | Not allowed: admin only, account suspended or locked, PIN locked |
 | 404 | Not found, or not yours |
+
+| 409 | Conflict, such as an email already registered or an active loan |
+| 413 | Request body too large (limit 10kb) |
+| 429 | Rate limit reached |
+| 500 | Server error (details are logged on the server, never sent to the client) |
+ 
+### Health check
+ 
+`GET /` returns plain text, `Bankist API Running...`. Unknown routes return `404` with `{ "message": "Route not found." }`.
+ 
+### Example
+ 
+```bash
+# log in
+curl -X POST https://bankist-pro-api.onrender.com/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"you@example.com","password":"your-password"}'
+ 
+# use the token
+curl https://bankist-pro-api.onrender.com/api/auth/me \
+  -H "Authorization: Bearer <token>"
+```
+ 
+---
+ 
+## Auth
+ 
+Base path: `/api/auth`
+ 
+| Method | Path | Auth | Body | Description |
+|---|---|---|---|---|
+| POST | `/register` | none | `firstName`, `lastName`, `email`, `password`, `confirmPassword`, `pin` | Create an account. Password must be 12 to 72 bytes. PIN is exactly 4 digits. `409` if the email exists |
+| POST | `/login` | none | `email`, `password` | Returns `{ token, user }`. The account locks after repeated wrong passwords |
+| GET | `/me` | token | none | The current user (never includes password, PIN or avatar data) |
+| POST | `/logout` | token | none | Invalidates every token for this user on the server |
+| PUT | `/profile` | token | `firstName`, `lastName`, `email` | Update the profile. `409` if the new email is taken |
+| POST | `/avatar` | token | form field `avatar` | JPEG, PNG or WebP up to 1MB. Returns `{ avatar }`, a path to the image |
+| PUT | `/change-password` | token | `currentPassword`, `newPassword`, `confirmPassword` | Invalidates earlier tokens. Rate limited |
+| PUT | `/change-pin` | token | `currentPin`, `newPin`, `confirmPin` | The current PIN is verified first |
+| PUT | `/currency` | token | `currency` | Set the display currency. One of the codes from `GET /api/currency/rates` |
+| POST | `/delete-account` | token | `password`, `pin` | Permanently deletes the account. Needs a $0 balance and no pending or unpaid loan. Admin accounts get `403` |
+ 
+---
+ 
+## Transactions
+ 
+Base path: `/api/transactions`. All routes need a token.
+ 
+| Method | Path | PIN | Body | Description |
+|---|---|---|---|---|
+| GET | `/` | no | none | The user's transactions, newest first |
