@@ -98,3 +98,56 @@ Base path: `/api/transactions`. All routes need a token.
 | Method | Path | PIN | Body | Description |
 |---|---|---|---|---|
 | GET | `/` | no | none | The user's transactions, newest first |
+
+| POST | `/deposit` | no | `amount` | Add money. Returns `{ balance, transaction }` |
+| POST | `/withdraw` | yes | `amount`, `pin` | Take money out. `400` if the balance is too low |
+| POST | `/transfer` | yes | `recipientEmail`, `amount`, `pin` | Send money to another user. Returns `{ balance, receipt }`. Cannot send to yourself. Both users get a transaction record |
+| POST | `/loan` | yes | `amount`, `purpose`, `pin` | Request a loan up to 2x your balance. Purpose up to 500 characters. Creates a **pending** request and moves no money. `409` if you already have a pending or unpaid loan |
+| POST | `/loan/repay` | yes | `amount`, `pin` | Repay any amount up to what is owed, with no interest. The loan is marked repaid when the balance reaches zero |
+| POST | `/savings-contribution` | yes | `goalId`, `amount`, `pin` | Move money from the balance into a savings goal |
+| PATCH | `/:id/tags` | no | `tags` | Set the tags on one of your own transactions. At most 5 tags, each up to 20 characters, using letters, numbers, spaces, `-` and `_` |
+ 
+Notes:
+ 
+- Amounts must be positive numbers. Every money operation runs inside a MongoDB transaction, so the balance and the history stay consistent.
+- Transaction `type` is one of `deposit`, `withdrawal`, `transfer`, `loan`. Transaction `status` is one of `pending`, `completed`, `failed`, `approved`, `rejected`.
+- A transfer's receipt looks like `{ transactionId, recipient, amount, status, date }`.
+---
+ 
+## Savings goals
+ 
+Base path: `/api/savings-goals`. All routes need a token.
+ 
+| Method | Path | Body | Description |
+|---|---|---|---|
+| GET | `/` | none | The user's goals, as `{ savingsGoals }` |
+| POST | `/` | `name`, `targetAmount`, `deadline` (optional) | Create a goal. The deadline can't be in the past |
+| DELETE | `/:id` | none | Delete a goal. Money already saved is refunded to the balance |
+ 
+To add money to a goal, use `POST /api/transactions/savings-contribution`, which needs the PIN.
+ 
+---
+ 
+## Currency
+ 
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/currency/rates` | token | `{ base, note, currencies }`, where each currency has `name`, `rate` (units per 1 USD) and `decimals` |
+ 
+The rates are demo values. The ledger is always in USD, and the display currency is an approximate view.
+ 
+---
+ 
+## Public
+ 
+Base path: `/api/public`. No token needed.
+ 
+| Method | Path | Body | Description |
+|---|---|---|---|
+| POST | `/contact` | `name`, `email`, `message` | Save a message from the landing page. Name up to 80 characters, message up to 1000 |
+| POST | `/newsletter` | `email` | Save a subscriber. Subscribing twice gives the same response, so nobody can check who is on the list |
+| GET | `/avatar/:key` | none | A profile photo, addressed by an unguessable key. Cached for a year, since a new upload gets a new key |
+ 
+Both forms contain a hidden honeypot field named `website`. Real visitors leave it empty.
+ 
+---
