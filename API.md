@@ -151,3 +151,50 @@ Base path: `/api/public`. No token needed.
 Both forms contain a hidden honeypot field named `website`. Real visitors leave it empty.
  
 ---
+
+## Admin
+ 
+Base path: `/api/admin`. Every route needs a token **and** the `admin` role (`403` otherwise). The role is read from the database on each request.
+ 
+### Users
+ 
+| Method | Path | Description |
+|---|---|---|
+| GET | `/users?page=&limit=` | Paged list of users (limit up to 100, default 20) |
+| GET | `/users/:id` | One user with details, activity totals, recent transactions, loans and savings goals |
+| PATCH | `/users/:id/suspend` | Suspend a normal user and end all their sessions. Admin accounts can't be suspended |
+| PATCH | `/users/:id/reactivate` | Lift a suspension |
+| PATCH | `/users/:id/unlock` | Clear login and PIN lockouts |
+ 
+### Loans
+ 
+| Method | Path | Description |
+|---|---|---|
+| GET | `/loans?status=` | Loan requests. `status` can be `pending`, `approved`, `rejected`, `outstanding` or `repaid` |
+| PATCH | `/loans/:id/approve` | Approve a pending loan and credit the borrower in one database transaction. An admin can't review their own loan |
+| PATCH | `/loans/:id/reject` | Reject a pending loan. No money moves |
+ 
+### Reports
+ 
+| Method | Path | Description |
+|---|---|---|
+| GET | `/transactions?page=&limit=&type=&status=` | Every transaction on the platform, with filters |
+| GET | `/stats` | Totals: users, platform balance, this month's money moved, loans |
+| GET | `/analytics?days=&tz=` | Daily series for charts. `days` is 7, 30 or 90, and `tz` is an IANA time zone such as `Asia/Dhaka` (defaults to UTC) |
+| GET | `/audit-logs?page=&limit=&action=` | The admin activity log. Entries can be read but never edited or deleted |
+ 
+### Messages and subscribers
+ 
+| Method | Path | Description |
+|---|---|---|
+| GET | `/messages?page=&limit=` | Contact messages, with the unread count |
+| PATCH | `/messages/:id/read` | Mark a message as read |
+| GET | `/subscribers?page=&limit=` | Newsletter subscribers |
+ 
+Audit log actions: `loan_approved`, `loan_rejected`, `user_suspended`, `user_reactivated`, `user_unlocked`.
+ 
+---
+ 
+## Rate limits
+ 
+Limits are counted per client IP address.
