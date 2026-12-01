@@ -1,6 +1,5 @@
 Bankist Pro TODO:
 Keep in mind: 
-do not forget to update the IP access of the MongoDB
 phase 1 — Project Foundation
 * Connect MongoDB Atlas database✔️
 * Configure environment variables ✔️
@@ -274,7 +273,7 @@ phase 18 — Portfolio Features
 * Configure Render deployment (set CLIENT_URL to the Vercel URL, no trailing slash; keep "trust proxy" on) (✔️ for backend )
 * fix the QR code url to deploy too it is now setted in loacal host (check first: the receipt QR now holds receipt data, not a localhost link, so this may already be fine) (✔️)
 * README redesign (✔️)
-* API documentation (next)
+* API documentation (✔️)
 * lazyloading feature
 * Project architecture documentation
 * Screenshots section
