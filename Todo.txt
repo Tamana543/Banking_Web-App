@@ -274,18 +274,18 @@ phase 18 — Portfolio Features
 * fix the QR code url to deploy too it is now setted in loacal host (check first: the receipt QR now holds receipt data, not a localhost link, so this may already be fine) (✔️)
 * README redesign (✔️)
 * API documentation (✔️)
-* lazyloading feature
-* Project architecture documentation
+* lazyloading feature (✔️)
+* Project architecture documentation (✔️)
+* Technical documentation (✔️)
+* Installation guide (✔️)
+* Feature showcase (✔️)
+* fix the authetication page responsive too (✔️) 
 * Screenshots section
 * Scheduled transfers
-* Technical documentation
-* Installation guide
-* Feature showcase
 * LinkedIn project post
 * Portfolio integration
 * TransactionContext ( right shared repeate, instead of each page making its own API requests, similar to AuthContext )
 * Advanced filtering
-* fix the authetication page responsive too 
 phase 19 — Real-Time Features
 * Live balance updates
 * Live notifications
