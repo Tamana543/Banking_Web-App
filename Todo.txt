@@ -280,7 +280,7 @@ phase 18 — Portfolio Features
 * Installation guide (✔️)
 * Feature showcase (✔️)
 * fix the authetication page responsive too (✔️) 
-* Screenshots section
+* Screenshots section (Before this fix the live server not connecting bug)
 * Scheduled transfers
 * LinkedIn project post
 * Portfolio integration
