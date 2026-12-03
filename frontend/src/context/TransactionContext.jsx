@@ -57,6 +57,11 @@ const { token } = useAuth();
       loadTransactions();
     }
   }, [token, loadTransactions]);
+  const refreshIfStale = useCallback(() => {
+    if (!token || !hasLoaded.current || inFlight.current > 0) return;
+    if (Date.now() - lastLoadedAt.current < STALE_AFTER_MS) return;
+    loadTransactions();
+  }, [token, loadTransactions]);
   return (
     <TransactionContext.Provider
       value={{
