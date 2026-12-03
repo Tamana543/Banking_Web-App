@@ -1,4 +1,4 @@
-import {createContext,useCallback,useContext,useEffect, useRef,useState, } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, } from "react";
 import { getTransactions } from "../api/transactionApi";
 import { useAuth } from "./AuthContext";
 import { useToast } from "./ToastContext";
@@ -9,8 +9,8 @@ const TransactionContext = createContext(null);
 // how long loaded data counts as fresh when a page asks for it again
 const STALE_AFTER_MS = 30000;
 
-export function TransactionProvider({children}){
-const { token } = useAuth();
+export function TransactionProvider({ children }) {
+  const { token } = useAuth();
   const { showToast } = useToast();
   const [transactions, setTransactions] = useState([]);
   const [loaded, setLoaded] = useState(false);
@@ -47,7 +47,7 @@ const { token } = useAuth();
       }
     }
   }, [token]);
-   useEffect(() => {
+  useEffect(() => {
     latestRequest.current += 1;
     hasLoaded.current = false;
     lastLoadedAt.current = 0;
