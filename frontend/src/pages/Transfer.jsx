@@ -6,7 +6,7 @@ import ActionModal from "../components/common/ActionModel";
 import ReceiptModal from "../components/common/ReceiptModal";
 import { useToast } from "../context/ToastContext";
 import { transferMoney } from "../api/transactionApi";
-import useTransactions from "../hooks/useTransactions";
+import { useTransactions } from "../context/TransactionContext";
 import useApiAction from "../hooks/useApiAction";
 import { isPositiveNumber } from "../util/validation";
 import "../styles/transfer.css";

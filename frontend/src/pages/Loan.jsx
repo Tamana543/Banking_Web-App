@@ -4,7 +4,7 @@ import DashboardHeader from "../components/dashboard/DashboardHeader";
 import TransactionList from "../components/dashboard/TransactionList";
 import ActionModal from "../components/common/ActionModel";
 import useApiAction from "../hooks/useApiAction";
-import useTransactions from "../hooks/useTransactions";
+import { useTransactions } from "../context/TransactionContext";
 import { useToast } from "../context/ToastContext";
 import { applyLoan, repayLoan } from "../api/transactionApi";
 import { useAuth } from "../context/AuthContext";

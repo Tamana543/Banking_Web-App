@@ -8,7 +8,7 @@ import TransactionList from "../components/dashboard/TransactionList";
 import ActionModal from "../components/common/ActionModel";
 import FinancialOverview from "../components/dashboard/financial_overview";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
-import useTransactions from "../hooks/useTransactions";
+import { useTransactions } from "../context/TransactionContext";
 import useApiAction from "../hooks/useApiAction";
 import { isPositiveNumber } from "../util/validation";
 import { useState } from "react";

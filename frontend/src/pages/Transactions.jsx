@@ -6,7 +6,7 @@ import { generateTransactionId } from "../util/transactionId";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
 import TransactionList from "../components/dashboard/TransactionList";
-import useTransactions from "../hooks/useTransactions";
+import { useTransactions } from "../context/TransactionContext";
 import { getTransactions } from "../api/transactionApi";
 import ActionModal from "../components/common/ActionModel";
 import { getCurrentUser } from "../api/authApi";
