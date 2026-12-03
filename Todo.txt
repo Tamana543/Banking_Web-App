@@ -284,7 +284,7 @@ phase 18 — Portfolio Features
 * Scheduled transfers
 * LinkedIn project post
 * Portfolio integration
-* TransactionContext ( right shared repeate, instead of each page making its own API requests, similar to AuthContext )
+* TransactionContext ( right shared repeate, instead of each page making its own API requests, similar to AuthContext -5 )
 * Advanced filtering
 phase 19 — Real-Time Features
 * Live balance updates
