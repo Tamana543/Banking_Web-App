@@ -10,6 +10,43 @@ const TransactionContext = createContext(null);
 const STALE_AFTER_MS = 30000;
 
 export function TransactionProvider({children}){
+const { token } = useAuth();
+  const { showToast } = useToast();
+  const [transactions, setTransactions] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+
+  const toastRef = useRef(showToast);
+  toastRef.current = showToast;
+  const latestRequest = useRef(0);
+  const inFlight = useRef(0);
+  const lastLoadedAt = useRef(0);
+  const hasLoaded = useRef(false);
+
+  // only the very first load shows skeletons, later refreshes are silent
+  const loading = Boolean(token) && !loaded;
+
+  const loadTransactions = useCallback(async () => {
+    if (!token) return;
+    const requestId = ++latestRequest.current;
+    inFlight.current += 1;
+    try {
+      const data = await getTransactions();
+      // ignore answers that arrive after a newer request, or after logout
+      if (requestId !== latestRequest.current) return;
+      setTransactions(data.transactions || []);
+      lastLoadedAt.current = Date.now();
+    } catch (error) {
+      if (requestId === latestRequest.current) {
+        toastRef.current(handleApiError(error), "error");
+      }
+    } finally {
+      inFlight.current -= 1;
+      if (requestId === latestRequest.current) {
+        hasLoaded.current = true;
+        setLoaded(true);
+      }
+    }
+  }, [token]);
 
 }
 export function useTransactions() {
