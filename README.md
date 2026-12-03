@@ -8,7 +8,7 @@ A full-stack digital banking platform: accounts, PIN-protected money transfers, 
  
 ---
  
-<!-- Add your screenshots to the img/ folder using these file names. 
+<!-- Add your screenshots to the img/ folder using these file names. -->
 ## Screenshots
  
  
@@ -21,7 +21,7 @@ A full-stack digital banking platform: accounts, PIN-protected money transfers, 
  
 ---
 
--->
+
  
 ## Features
  
