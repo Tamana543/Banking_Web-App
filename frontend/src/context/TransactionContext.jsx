@@ -47,7 +47,29 @@ const { token } = useAuth();
       }
     }
   }, [token]);
-
+   useEffect(() => {
+    latestRequest.current += 1;
+    hasLoaded.current = false;
+    lastLoadedAt.current = 0;
+    setTransactions([]);
+    setLoaded(false);
+    if (token) {
+      loadTransactions();
+    }
+  }, [token, loadTransactions]);
+  return (
+    <TransactionContext.Provider
+      value={{
+        transactions,
+        loading,
+        loadTransactions,
+        setTransactions,
+        refreshIfStale,
+      }}
+    >
+      {children}
+    </TransactionContext.Provider>
+  );
 }
 export function useTransactions() {
   const context = useContext(TransactionContext);
