@@ -8,8 +8,25 @@ import InsightsPanel from "../components/dashboard/InsightsPanel";
 import "../styles/analytics.css";
 import "../styles/responsive.css";
 function Analytics() {
+  const { transactions, loading: transactionsLoading } = useTransactions();
   const [savingsGoals, setSavingsGoals] = useState([]);
+  const [goalsLoading, setGoalsLoading] = useState(true);
+  const loading = transactionsLoading || goalsLoading;
   
+   const loadSavingsGoals = async () => {
+    try {
+      const savingsData = await getSavingsGoals();
+      setSavingsGoals(savingsData.goals || savingsData.savingsGoals || []);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setGoalsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadSavingsGoals();
+  }, []);
   
   /* TRANSACTION ANALYTICS*/
   const totalIncome = transactions
