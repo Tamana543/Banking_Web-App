@@ -2,12 +2,8 @@ import { useEffect, useState } from "react";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import ActionModal from "../components/common/ActionModel";
-import {
-  getSavingsGoals,
-  createSavingsGoal,
-  addSavingsContribution,
-  deleteSavingsGoal,
-} from "../api/savingsGoalApi";
+import { useTransactions } from "../context/TransactionContext";
+import { getSavingsGoals, createSavingsGoal, addSavingsContribution, deleteSavingsGoal, } from "../api/savingsGoalApi";
 import { useToast } from "../context/ToastContext";
 import { getSavingsMilestone } from "../util/savingsMilestone";
 import { useAuth } from "../context/AuthContext";
@@ -15,6 +11,7 @@ import "../styles/savingsGoals.css";
 function SavingsGoals() {
   const { showToast } = useToast();
   const { setUser } = useAuth();
+    const { loadTransactions } = useTransactions();
   const [goals, setGoals] = useState([]);
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
@@ -125,6 +122,7 @@ function SavingsGoals() {
         localStorage.setItem("user", JSON.stringify(updatedUser));
       }
       showToast("Money added to your savings goal.", "success");
+      loadTransactions();
       closeContributionModal();
     } catch (error) {
       showToast(error.message, "error");
