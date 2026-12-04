@@ -1,47 +1,16 @@
 import { useEffect, useState } from "react";
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
-  PieChart,
-  Pie,
-  Cell,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-} from "recharts";
+import { ResponsiveContainer, BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, } from "recharts";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
-import { getTransactions } from "../api/transactionApi";
+import { useTransactions } from "../context/TransactionContext";
 import { getSavingsGoals } from "../api/savingsGoalApi";
 import InsightsPanel from "../components/dashboard/InsightsPanel";
 import "../styles/analytics.css";
 import "../styles/responsive.css";
 function Analytics() {
-  const [transactions, setTransactions] = useState([]);
   const [savingsGoals, setSavingsGoals] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const loadAnalyticsData = async () => {
-    try {
-      const [transactionData, savingsData] = await Promise.all([
-        getTransactions(),
-        getSavingsGoals(),
-      ]);
-      setTransactions(transactionData.transactions || []);
-      setSavingsGoals(savingsData.goals || savingsData.savingsGoals || []);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-  useEffect(() => {
-    loadAnalyticsData();
-  }, []);
+  
+  
   /* TRANSACTION ANALYTICS*/
   const totalIncome = transactions
     .filter(
