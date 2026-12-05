@@ -11,11 +11,12 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <AuthProvider>
       <ToastProvider>
-        <TransactionProvider/>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
+        <TransactionProvider>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </TransactionProvider>
       </ToastProvider>
     </AuthProvider>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
