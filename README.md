@@ -115,7 +115,11 @@ route  ->  middleware  ->  controller  ->  model  ->  MongoDB
 - **Sessions are revocable.** Each token carries a session version, and logging out, changing a password, or being suspended bumps it.
 - **Display-only currency.** Amounts are stored in USD; other currencies are an approximate view. Letting users type amounts in another currency would risk rounding and confusion in the ledger.
 - **Avatars live in MongoDB,** served from a public route with an unguessable key. Only JPEG, PNG and WebP are accepted, checked by file content, and SVG is refused on purpose.
+
+- **One shared source for transactions.** A `TransactionContext` loads the user's transactions once and shares them with every page, the same way `AuthContext` shares the session. Pages show cached data instantly and refresh quietly in the background, only after the user's own actions or when the data is more than 30 seconds old. Answers that arrive late are ignored, and the store is wiped on logout, so one user's data never shows for another.
 ---
+
+
  
 ## Security
  
