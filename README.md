@@ -258,8 +258,8 @@ Banking_Web-App/
 │   └── src/
 │       ├── api/         one small module per backend area
 │       ├── components/  auth, common, dashboard, landing
-│       ├── context/     authentication and toast state
-│       ├── hooks/       API actions, transactions, exchange rates
+│       ├── context/     authentication, toast and shared transaction state
+│       ├── hooks/       API actions, exchange rates
 │       ├── pages/       user pages, plus admin/ for the admin panel
 │       ├── routes/      route table and route guards
 │       ├── styles/      global, page and responsive styles
