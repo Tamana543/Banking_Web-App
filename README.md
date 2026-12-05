@@ -119,7 +119,18 @@ route  ->  middleware  ->  controller  ->  model  ->  MongoDB
 - **One shared source for transactions.** A `TransactionContext` loads the user's transactions once and shares them with every page, the same way `AuthContext` shares the session. Pages show cached data instantly and refresh quietly in the background, only after the user's own actions or when the data is more than 30 seconds old. Answers that arrive late are ignored, and the store is wiped on logout, so one user's data never shows for another.
 ---
 
+### Frontend structure
 
+The React app is organised so that each kind of code has one home:
+
+- **`api/`**: one small module per backend area. Pages never call `fetch` directly.
+- **`context/`**: state shared across pages, in three providers: authentication and session handling, toast notifications, and transactions.
+- **`hooks/`**: reusable logic such as API actions with loading state and exchange rates.
+- **`routes/`**: the route table and guards for logged-in and admin-only pages.
+- **`util/`**: pure helpers for validation, CSV and PDF export, and the insights engine, kept free of React so they are easy to reason about.
+- **`components/`**: reusable pieces grouped by area, shared by several pages.
+
+Heavy libraries (`jspdf`, `qrcode`) are loaded only when someone clicks a download button, and every media query lives in one `responsive.css`.
  
 ## Security
  
