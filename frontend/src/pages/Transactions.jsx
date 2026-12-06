@@ -226,6 +226,116 @@ function Transactions() {
           </button>
         </div>
       </div>
+            {showFilters && (
+        <div
+          id="advanced-filters"
+          className="advanced-filters"
+          role="group"
+          aria-label="Advanced filters"
+        >
+          <div className="filter-field">
+            <label htmlFor="filter-from">From date</label>
+            <input
+              id="filter-from"
+              type="date"
+              max={advanced.to || undefined}
+              value={advanced.from}
+              onChange={(e) => setAdvanced({ ...advanced, from: e.target.value })}
+            />
+          </div>
+          <div className="filter-field">
+            <label htmlFor="filter-to">To date</label>
+            <input
+              id="filter-to"
+              type="date"
+              min={advanced.from || undefined}
+              value={advanced.to}
+              onChange={(e) => setAdvanced({ ...advanced, to: e.target.value })}
+            />
+          </div>
+          <div className="filter-field">
+            <label htmlFor="filter-min">Minimum amount</label>
+            <input
+              id="filter-min"
+              type="number"
+              min="0"
+              step="any"
+              inputMode="decimal"
+              placeholder="0"
+              value={advanced.minAmount}
+              onChange={(e) =>
+                setAdvanced({ ...advanced, minAmount: e.target.value })
+              }
+            />
+          </div>
+          <div className="filter-field">
+            <label htmlFor="filter-max">Maximum amount</label>
+            <input
+              id="filter-max"
+              type="number"
+              min="0"
+              step="any"
+              inputMode="decimal"
+              placeholder="Any"
+              value={advanced.maxAmount}
+              onChange={(e) =>
+                setAdvanced({ ...advanced, maxAmount: e.target.value })
+              }
+            />
+          </div>
+          <div className="filter-field">
+            <label htmlFor="filter-status">Status</label>
+            <select
+              id="filter-status"
+              value={advanced.status}
+              onChange={(e) => setAdvanced({ ...advanced, status: e.target.value })}
+            >
+              <option value="all">All statuses</option>
+              <option value="completed">Completed</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+          <div className="filter-field">
+            <label htmlFor="filter-tag">Tag</label>
+            <select
+              id="filter-tag"
+              value={advanced.tag}
+              disabled={availableTags.length === 0}
+              onChange={(e) => setAdvanced({ ...advanced, tag: e.target.value })}
+            >
+              <option value="all">
+                {availableTags.length === 0 ? "No tags yet" : "All tags"}
+              </option>
+              {availableTags.map((tag) => (
+                <option key={tag} value={tag}>
+                  {tag}
+                </option>
+              ))}
+            </select>
+          </div>
+          <button
+            type="button"
+            className="filters-clear"
+            onClick={() => setAdvanced(emptyFilters)}
+            disabled={activeFilterCount === 0}
+          >
+            Clear filters
+          </button>
+          {rangeProblem && (
+            <p className="filter-hint" role="alert">
+              {rangeProblem}
+            </p>
+          )}
+        </div>
+      )}
+      {(searchTerm || filter !== "all" || activeFilterCount > 0) && (
+        <p className="filter-summary" aria-live="polite">
+          Showing {sortedTransactions.length} of {transactions.length} transactions
+        </p>
+      )}
       <TransactionList title="Transaction History" transactions={sortedTransactions} loading={loading} onTransactionUpdated={(updated) => setTransactions((list) => list.map((t) => (t._id === updated._id ? updated : t)), ) } />
       <ActionModal
         isOpen={showStatement}
