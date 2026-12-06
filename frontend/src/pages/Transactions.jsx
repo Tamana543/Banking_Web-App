@@ -40,8 +40,7 @@ function Transactions() {
   const [statementTo, setStatementTo] = useState("");
   const [generating, setGenerating] = useState(false);
   const [printMode, setPrintMode] = useState(false);
-  
-    const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
   const [advanced, setAdvanced] = useState(emptyFilters);
 
   const availableTags = useMemo(() => {
@@ -72,7 +71,7 @@ function Transactions() {
   } else if (fromDate && toDate && fromDate > toDate) {
     rangeProblem = "The start date is after the end date.";
   }
-  const filteredTransactions = transactions.filter((transaction) => {
+   const filteredTransactions = transactions.filter((transaction) => {
     const search = searchTerm.toLowerCase();
     const matchesSearch =
       transaction.type.toLowerCase().includes(search) ||
@@ -80,7 +79,18 @@ function Transactions() {
       transaction.tags?.some((tag) => tag.includes(search)) ||
       transaction.status.toLowerCase().includes(search);
     const matchesFilter = filter === "all" ? true : transaction.type === filter;
-    return matchesSearch && matchesFilter;
+    const created = new Date(transaction.createdAt);
+    const matchesDate =
+      (!fromDate || created >= fromDate) && (!toDate || created <= toDate);
+    const amount = Number(transaction.amount);
+    const matchesAmount =
+      (minAmount === null || amount >= minAmount) &&
+      (maxAmount === null || amount <= maxAmount);
+    const matchesStatus =
+      advanced.status === "all" || transaction.status === advanced.status;
+    const matchesTag =
+      advanced.tag === "all" || (transaction.tags || []).includes(advanced.tag);
+    return ( matchesSearch && matchesFilter && matchesDate && matchesAmount && matchesStatus && matchesTag );
   });
   const sortedTransactions = [...filteredTransactions].sort(
     // never forgot that sort change the main array so get a copy
