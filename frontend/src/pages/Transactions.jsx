@@ -208,36 +208,25 @@ function Transactions() {
           </select>
         </div>
         <div className="export-actions">
-          <button
-            type="button"
-            className="export-btn"
-            onClick={handleExport}
-            disabled={sortedTransactions.length === 0}
+          <button type="button" className="export-btn" onClick={() => setShowFilters((open) => !open)} aria-expanded={showFilters} aria-controls="advanced-filters"
           >
+            <SlidersHorizontal size={18} aria-hidden="true" />
+            Filters
+            {activeFilterCount > 0 && (
+              <span className="filter-count">{activeFilterCount}</span>
+            )}
+          </button>
+          <button type="button" className="export-btn" onClick={handleExport} disabled={sortedTransactions.length === 0} >
             <Download size={18} aria-hidden="true" />
             Export CSV
           </button>
-          <button
-            type="button"
-            className="export-btn"
-            onClick={openStatement}
-            disabled={loading}
-          >
+          <button type="button" className="export-btn" onClick={openStatement} disabled={loading} >
             <FileText size={18} aria-hidden="true" />
             PDF Statement
           </button>
         </div>
       </div>
-      <TransactionList
-        title="Transaction History"
-        transactions={sortedTransactions}
-        loading={loading}
-        onTransactionUpdated={(updated) =>
-          setTransactions((list) =>
-            list.map((t) => (t._id === updated._id ? updated : t)),
-          )
-        }
-      />
+      <TransactionList title="Transaction History" transactions={sortedTransactions} loading={loading} onTransactionUpdated={(updated) => setTransactions((list) => list.map((t) => (t._id === updated._id ? updated : t)), ) } />
       <ActionModal
         isOpen={showStatement}
         title="Account Statement"
