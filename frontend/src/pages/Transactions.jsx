@@ -40,6 +40,38 @@ function Transactions() {
   const [statementTo, setStatementTo] = useState("");
   const [generating, setGenerating] = useState(false);
   const [printMode, setPrintMode] = useState(false);
+  
+    const [showFilters, setShowFilters] = useState(false);
+  const [advanced, setAdvanced] = useState(emptyFilters);
+
+  const availableTags = useMemo(() => {
+    const tags = new Set();
+    transactions.forEach((t) => (t.tags || []).forEach((tag) => tags.add(tag)));
+    return [...tags].sort();
+  }, [transactions]);
+
+  // if the selected tag disappears (its last use was removed), go back to "all"
+  useEffect(() => {
+    if (advanced.tag !== "all" && !availableTags.includes(advanced.tag)) {
+      setAdvanced((current) => ({ ...current, tag: "all" }));
+    }
+  }, [availableTags, advanced.tag]);
+
+  const activeFilterCount = Object.keys(emptyFilters).filter(
+    (key) => advanced[key] !== emptyFilters[key],
+  ).length;
+
+  const fromDate = advanced.from ? new Date(`${advanced.from}T00:00:00`) : null;
+  const toDate = advanced.to ? new Date(`${advanced.to}T23:59:59.999`) : null;
+  const minAmount = toNumber(advanced.minAmount);
+  const maxAmount = toNumber(advanced.maxAmount);
+
+  let rangeProblem = "";
+  if (minAmount !== null && maxAmount !== null && minAmount > maxAmount) {
+    rangeProblem = "The minimum amount is higher than the maximum.";
+  } else if (fromDate && toDate && fromDate > toDate) {
+    rangeProblem = "The start date is after the end date.";
+  }
   const filteredTransactions = transactions.filter((transaction) => {
     const search = searchTerm.toLowerCase();
     const matchesSearch =
