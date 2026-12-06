@@ -280,12 +280,12 @@ phase 18 — Portfolio Features
 * Installation guide (✔️)
 * Feature showcase (✔️)
 * fix the authetication page responsive too (✔️) 
-* TransactionContext ( right shared repeate, instead of each page making its own API requests, similar to AuthContext, Do the testings )
+* TransactionContext (✔️)
+* Advanced filtering ()
 * Screenshots section (Before this fix the live server not connecting bug)
 * Scheduled transfers
 * LinkedIn project post
 * Portfolio integration
-* Advanced filtering
 phase 19 — Real-Time Features
 * Live balance updates
 * Live notifications
