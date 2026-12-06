@@ -281,7 +281,7 @@ phase 18 — Portfolio Features
 * Feature showcase (✔️)
 * fix the authetication page responsive too (✔️) 
 * TransactionContext (✔️)
-* Advanced filtering ()
+* Advanced filtering (Add  the style)
 * Screenshots section (Before this fix the live server not connecting bug)
 * Scheduled transfers
 * LinkedIn project post
