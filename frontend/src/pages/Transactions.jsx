@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Download, FileText } from "lucide-react";
+import { useEffect, useState,useMemo } from "react";
+import { Download, FileText,SlidersHorizontal } from "lucide-react";
 import { useToast } from "../context/ToastContext";
 import { downloadCsv, formatCsvDate } from "../util/exportCsv";
 import { generateTransactionId } from "../util/transactionId";
@@ -12,6 +12,21 @@ import { getCurrentUser } from "../api/authApi";
 import handleApiError from "../util/handleApiError";
 import { generateStatementPdf } from "../util/statementPdf";
 import "../styles/dashboard/dashboard.css";
+
+const emptyFilters = {
+  from: "",
+  to: "",
+  minAmount: "",
+  maxAmount: "",
+  status: "all",
+  tag: "all",
+};
+
+const toNumber = (value) => {
+  if (value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+};
 function Transactions() {
   // states
 
