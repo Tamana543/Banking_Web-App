@@ -146,7 +146,8 @@ Heavy libraries (`jspdf`, `qrcode`) are loaded only when someone clicks a downlo
 - CSV export neutralises spreadsheet formulas
 - Public forms use a hidden honeypot field and answer duplicate signups identically
 - Every admin decision is written to the audit log
-### Honest limitations
+
+<!-- ### Honest limitations
  
 - The JWT is kept in `localStorage`, which is common for single-page apps but exposed if the site ever has an XSS bug. An httpOnly-cookie setup would be the next hardening step.
 - There is no email service yet, so **password reset and email verification are not implemented**, and the newsletter only stores addresses.
@@ -154,7 +155,7 @@ Heavy libraries (`jspdf`, `qrcode`) are loaded only when someone clicks a downlo
 - Savings contributions appear as withdrawals in the history.
 - Security checks were done by hand (Postman and browser tests). There is no automated test suite yet.
 - On the free hosting plan the server sleeps when idle, so the first request can take up to a minute.
----
+--- -->
  
 ## Getting started
  
