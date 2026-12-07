@@ -48,6 +48,7 @@ A full-stack digital banking platform: accounts, PIN-protected money transfers, 
 - **Export CSV** (protected against spreadsheet formula injection) and **PDF account statements** for any date range, with a print option
 - Analytics charts: income vs expense, monthly cash flow, spending by category
 - **Monthly insights and suggestions**: spending change vs last month, top spending tag, savings, loan progress, and simple rule-based tips
+- Search, filter, sort, and **tag** transactions, plus **advanced filters** by date range, amount range, status and tag
 ### Currency
 - Choose a **display currency** and see an approximate balance on the dashboard
 - A currency converter page
