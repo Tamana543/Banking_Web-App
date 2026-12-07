@@ -251,3 +251,34 @@
   display: flex;
   gap: 12px;
 }
+/* Advanced filter */
+.filter-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    background: var(--gold);
+    border-radius: 999px;
+    color: #111;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.advanced-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+    align-items: end;
+    margin-bottom: 24px;
+    padding: 22px;
+    background: rgba(22, 22, 22, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 18px;
+}
+.filter-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #b7b7b7;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
