@@ -20,3 +20,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </AuthProvider>
   </React.StrictMode>
 );
+
+// Read requests (GET) to our API are retried while it wakes up.
+const originalFetch = window.fetch.bind(window);
+const RETRY_DELAYS = [3000, 5000, 8000, 10000, 12000, 15000];
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
