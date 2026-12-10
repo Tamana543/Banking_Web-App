@@ -282,7 +282,8 @@ phase 18 — Portfolio Features
 * fix the authetication page responsive too (✔️) 
 * TransactionContext (✔️)
 * Advanced filtering (✔️)
-* Screenshots section (fix the readme tale structure) (Before this fix the live server not connecting bug-Still on ongoing API is ok, where is the bug?)
+* Screenshots section(✔️)
+* fix the live server not connecting bug-Still on ongoing API is ok, where is the bug?
 * Scheduled transfers
 * LinkedIn project post
 * Portfolio integration

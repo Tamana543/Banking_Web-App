@@ -10,15 +10,7 @@ A full-stack digital banking platform: accounts, PIN-protected money transfers, 
  
 <!-- Add your screenshots to the img/ folder using these file names. -->
 ## Screenshots
- 
-<!--  
-| | |
-|---|---|
-| ![Landing page](img/landing.png) <br> **Landing page** | ![Dashboard](img/dashboard.png) <br> **Dashboard** |
-| ![Transfer receipt](img/transfer-receipt.png) <br> **Transfer with a PDF receipt and QR code** | ![Analytics and insights](img/analytics-insights.png) <br> **Analytics and monthly insights** |
-| ![Admin overview](img/admin-overview.png) <br> **Admin overview** | ![Loan approval](img/admin-loans.png) <br> **Admin loan approval** |
-| ![Mobile login](img/mobile-login.png) <br> **Responsive on phones** | |
-  -->
+
   <table>
   <tr>
     <td width="50%"><img src="img/landing.png" alt="Landing page"><br><sub><b>Landing page</b></sub></td>
